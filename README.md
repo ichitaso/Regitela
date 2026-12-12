@@ -89,7 +89,8 @@ To add a region to the list, add an entry to `targetRegions` in `Regitela/Region
 
 - [ichitaso](https://github.com/ichitaso): Regitela
 - [forcequit (Taj C)](https://github.com/forcequitOS): [worse_query](https://github.com/forcequitOS/worse_query) and pathleak. Regitela is based on worse_query.
-- [LinkPass888](https://github.com/LinkPass888): [AirBeep](https://github.com/LinkPass888/AirBeep) (GPL-3.0), the idea, file list and read-back check for Call Recording Tone.
+- [Simon Münch (lostfnm)](https://github.com/lostfnm): [hotd0g](https://github.com/lostfnm/hotd0g) (GPL-3.0), the sandbox escape used to reach the call recording tones.
+- [LinkPass888](https://github.com/LinkPass888): [AirBeep](https://github.com/LinkPass888/AirBeep) (GPL-3.0), the idea, file list, read-back check and the hotd0g shim Regitela vendored for Call Recording Tone.
 - [YiHoooong](https://github.com/YiHoooong): [AirliftSilence](https://github.com/YiHoooong/AirliftSilence) (MIT), research on replacing the recording tones.
 - [wh1te4ever](https://github.com/wh1te4ever): [darksword-kexploit-fun](https://github.com/wh1te4ever/darksword-kexploit-fun), the kernel read/write route used (with permission) on iOS 17, 18 and 26.0.x.
 - [TheRealClarity](https://github.com/TheRealClarity): [ClearSword](https://github.com/TheRealClarity/ClearSword), whose fix for the kernel route is included.

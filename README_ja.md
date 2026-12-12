@@ -89,7 +89,8 @@ make package
 
 - [ichitaso](https://github.com/ichitaso): Regitela
 - [forcequit (Taj C)](https://github.com/forcequitOS): [worse_query](https://github.com/forcequitOS/worse_query) と pathleak。Regitela は worse_query をベースにしています。
-- [LinkPass888](https://github.com/LinkPass888): [AirBeep](https://github.com/LinkPass888/AirBeep)（GPL-3.0）。通話録音のお知らせ音の機能の着想、対象ファイル、書き込み後の確認。
+- [Simon Münch (lostfnm)](https://github.com/lostfnm): [hotd0g](https://github.com/lostfnm/hotd0g)（GPL-3.0）。通話録音のお知らせ音に到達するためのサンドボックス脱出。
+- [LinkPass888](https://github.com/LinkPass888): [AirBeep](https://github.com/LinkPass888/AirBeep)（GPL-3.0）。通話録音のお知らせ音の機能の着想、対象ファイル、書き込み後の確認、および Regitela が流用した hotd0g シム。
 - [YiHoooong](https://github.com/YiHoooong): [AirliftSilence](https://github.com/YiHoooong/AirliftSilence)（MIT）。お知らせ音の置き換えの調査。
 - [wh1te4ever](https://github.com/wh1te4ever): [darksword-kexploit-fun](https://github.com/wh1te4ever/darksword-kexploit-fun)。iOS 17、18、26.0.x で使用するカーネル読み書き経路（許可を得て使用）。
 - [TheRealClarity](https://github.com/TheRealClarity): [ClearSword](https://github.com/TheRealClarity/ClearSword)。カーネル経路の修正を取り込んでいます。

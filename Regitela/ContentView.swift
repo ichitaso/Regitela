@@ -62,7 +62,13 @@ private let needsKernel = !isUnsandboxed && ProcessInfo.processInfo.operatingSys
 let isKernelOnly = needsKernel && kernelAccess != nil
 let hasFullAccess = isUnsandboxed || isKernelOnly
 
-let directPresets = hasFullAccess ? presetPaths : presetPaths.filter { $0.parentAccess && isIOS27 }
+// The call recording tones sit under /var/mobile/Library, which only hotd0g (or full
+// access) reaches; offer them for browsing wherever the Call Recording Tone tweak works.
+let callServicesPreset: Preset = (callToneDirectory + "/", false, false)
+let directPresets: [Preset] = {
+    let base = hasFullAccess ? presetPaths : presetPaths.filter { $0.parentAccess && isIOS27 }
+    return CallToneSupport.isAvailable ? base + [callServicesPreset] : base
+}()
 
 let targetPresets = isIOS27 || hasFullAccess ? directPresets : presetPaths.filter { !$0.iOS27Only }
 
