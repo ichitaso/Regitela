@@ -40,6 +40,7 @@ Supports iOS 17.0 - 18.7.1, 26.0 - 26.7.2 and 27.0 - 27.2.1. iOS 17/18 and 26.0.
 - **Charge Limit**: add the charge limit option to Settings > Battery > Charging on devices that don't have it. Reboot to apply. Whether charging actually stops at the limit depends on the device.
 - **Always On Display**: add Always On Display to Settings > Display & Brightness. Reboot to apply. On a display that can't drop to a low refresh rate, it uses much more battery and can cause burn-in.
 - **Tap to Wake**: add Tap to Wake to Settings > Accessibility > Touch on devices that don't have it. Reboot to apply.
+- **Call Recording Tone**: replace the tones iOS plays when call recording starts and stops with silence of the same length (iOS 27.0 - 27.2.x). The originals are backed up first, every write is read back to check it, and the backup can be restored. Some places require everyone on a call to be told that it is recorded; use this only where that's allowed.
 - **Browse**: open App Group and system containers directly. Edit and save text files, create new ones, import files from the Files app, and delete files. Long-press an item to rename, copy, move, compress or share it, or to extract a zip file. Folders of apps show the app icon, and a search bar filters the list.
 - **Containers**: find the containers of apps, extensions and system services with pathleak. They are listed by app name or bundle ID, and you can open any of them.
 - **Restore**: restore an app's data and App Groups from a backup made with IconTweak (choose the app's folder), IconTweak2 (.tar) or Apps Manager (.adbk). Apps inside LiveContainer can be restored too. Quit the app first. The keychain isn't restored, so some apps may ask you to log in again.
@@ -88,6 +89,8 @@ To add a region to the list, add an entry to `targetRegions` in `Regitela/Region
 
 - [ichitaso](https://github.com/ichitaso): Regitela
 - [forcequit (Taj C)](https://github.com/forcequitOS): [worse_query](https://github.com/forcequitOS/worse_query) and pathleak. Regitela is based on worse_query.
+- [LinkPass888](https://github.com/LinkPass888): [AirBeep](https://github.com/LinkPass888/AirBeep) (GPL-3.0), the idea, file list and read-back check for Call Recording Tone.
+- [YiHoooong](https://github.com/YiHoooong): [AirliftSilence](https://github.com/YiHoooong/AirliftSilence) (MIT), research on replacing the recording tones.
 - [wh1te4ever](https://github.com/wh1te4ever): [darksword-kexploit-fun](https://github.com/wh1te4ever/darksword-kexploit-fun), the kernel read/write route used (with permission) on iOS 17, 18 and 26.0.x.
 - [TheRealClarity](https://github.com/TheRealClarity): [ClearSword](https://github.com/TheRealClarity/ClearSword), whose fix for the kernel route is included.
 - [opa334](https://github.com/opa334): XPF/ChOma and the kernel r/w technique behind darksword.

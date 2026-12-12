@@ -39,15 +39,31 @@ struct ContainerPlist {
     // In place: an atomic write would also need write access to the directory
     func write(_ dict: [String: Any], format: PropertyListSerialization.PropertyListFormat) throws {
         let data = try PropertyListSerialization.data(fromPropertyList: dict, format: format, options: 0)
+        try writeData(data)
+    }
 
+    // Raw bytes, in place for the same reason as write(_:format:). Loops on short
+    // writes and syncs, so a later read-back sees the whole file.
+    func writeData(_ data: Data) throws {
         let fd = open(path, O_WRONLY | O_TRUNC)
         if fd < 0 { throw posixError("open") }
         defer { close(fd) }
 
-        let written = data.withUnsafeBytes { buffer in
-            Darwin.write(fd, buffer.baseAddress, buffer.count)
+        try data.withUnsafeBytes { buffer in
+            guard var base = buffer.baseAddress else { return }
+            var remaining = buffer.count
+            while remaining > 0 {
+                let written = Darwin.write(fd, base, remaining)
+                if written < 0 {
+                    if errno == EINTR { continue }
+                    throw posixError("write")
+                }
+                if written == 0 { errno = EIO; throw posixError("write") }
+                base += written
+                remaining -= written
+            }
         }
-        if written < 0 { throw posixError("write") }
+        fsync(fd)
     }
 
     private func posixError(_ syscall: String) -> NSError {

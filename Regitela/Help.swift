@@ -22,6 +22,8 @@ struct HelpView: View {
                   "Adds Always On Display to Settings > Display & Brightness by adding keys to the MobileGestalt cache. Reboot to apply. On a display that can't drop to a low refresh rate, it uses much more battery and can cause burn-in. Disable removes only the keys this app added.")
             topic("Tap to Wake", systemImage: "hand.tap",
                   "Adds Tap to Wake to Settings > Accessibility > Touch by adding a key to the MobileGestalt cache. Reboot to apply. Disable removes only the key this app added.")
+            topic("Call Recording Tone", systemImage: "waveform.slash",
+                  "Replaces the tones iOS plays when call recording starts and stops with silence of the same length. The originals are backed up to this app's Documents folder first, every write is read back to check it, and Restore Original puts the backup back. Some places require everyone on a call to be told that it is recorded; use this only where that's allowed.")
             topic("Browse", systemImage: "folder",
                   "Opens the App Group and system containers directly. Tap a folder to open it or a text file to edit and save it. Swipe left to delete, or long-press an item to rename, copy, move, compress or share it, or to extract a zip file. Use the ••• menu to import files, paste or create a new text file.")
             topic("Containers", systemImage: "shippingbox",

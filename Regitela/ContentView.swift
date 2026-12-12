@@ -136,6 +136,13 @@ private struct HomeView: View {
                             Label(feature.title, systemImage: feature.icon)
                         }
                     }
+                    if CallToneSupport.isAvailable {
+                        NavigationLink {
+                            CallToneView()
+                        } label: {
+                            Label("Call Recording Tone", systemImage: "waveform.slash")
+                        }
+                    }
                 }
             }
             

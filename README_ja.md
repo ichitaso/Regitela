@@ -40,6 +40,7 @@ iOS 17.0 - 18.7.1、26.0 - 26.7.2、27.0 - 27.2.1 に対応。iOS 17/18 と 26.0
 - **充電上限**: 充電上限に対応していない機種で、設定 > バッテリー > 充電 に充電上限の項目を追加します。再起動で反映されます。実際に上限で充電が止まるかは機種によります。
 - **常時表示**: 設定 > 画面表示と明るさ に常時表示を追加します。再起動で反映されます。低いリフレッシュレートに下げられない画面では、バッテリーの消費が大きく増え、焼き付きのおそれもあります。
 - **タップでスリープ解除**: 対応していない機種で、設定 > アクセシビリティ > タッチ にタップでスリープ解除を追加します。再起動で反映されます。
+- **通話録音のお知らせ音**: 通話録音の開始・終了時に鳴るお知らせ音を、同じ長さの無音に置き換えます（iOS 27.0 - 27.2.x）。置き換える前に元の音をバックアップし、書き込むたびに読み直して確認します。バックアップから元に戻せます。地域によっては、録音することを通話の相手全員に知らせる必要があります。認められている場合にだけ使ってください。
 - **ブラウズ**: App Group とシステムのコンテナを直接開きます。テキストファイルの編集・保存、新規作成、ファイル App からの読み込み、ファイルの削除ができます。長押しで名前変更・コピー・移動・圧縮・共有、zip ファイルの展開ができます。アプリのフォルダにはアプリのアイコンが表示され、検索バーで一覧を絞り込めます。
 - **コンテナ**: pathleak でアプリ、拡張機能、システムサービスのコンテナを探します。アプリ名またはバンドル ID で一覧表示され、どれでも開けます。
 - **復元**: IconTweak（アプリのフォルダを選択）、IconTweak2（.tar）、Apps Manager（.adbk）のバックアップから、アプリのデータと App Group を復元します。LiveContainer 内のアプリにも復元できます。先に対象のアプリを終了してください。キーチェーンは復元されないため、アプリによってはログインし直しが必要です。
@@ -88,6 +89,8 @@ make package
 
 - [ichitaso](https://github.com/ichitaso): Regitela
 - [forcequit (Taj C)](https://github.com/forcequitOS): [worse_query](https://github.com/forcequitOS/worse_query) と pathleak。Regitela は worse_query をベースにしています。
+- [LinkPass888](https://github.com/LinkPass888): [AirBeep](https://github.com/LinkPass888/AirBeep)（GPL-3.0）。通話録音のお知らせ音の機能の着想、対象ファイル、書き込み後の確認。
+- [YiHoooong](https://github.com/YiHoooong): [AirliftSilence](https://github.com/YiHoooong/AirliftSilence)（MIT）。お知らせ音の置き換えの調査。
 - [wh1te4ever](https://github.com/wh1te4ever): [darksword-kexploit-fun](https://github.com/wh1te4ever/darksword-kexploit-fun)。iOS 17、18、26.0.x で使用するカーネル読み書き経路（許可を得て使用）。
 - [TheRealClarity](https://github.com/TheRealClarity): [ClearSword](https://github.com/TheRealClarity/ClearSword)。カーネル経路の修正を取り込んでいます。
 - [opa334](https://github.com/opa334): XPF/ChOma、および darksword の基盤となるカーネル読み書き手法。
