@@ -7,6 +7,8 @@ let isUnsandboxed = (try? FileManager.default.contentsOfDirectory(atPath: "/priv
 
 private let unsandboxedHandle = Int64.max
 private let geodHandleBase: Int64 = 0x4000000000
+// hotd0g grants are process-wide with no release, so one sentinel covers them all.
+private let hotdogHandle: Int64 = 0x6000000000
 
 func issueSandboxExtension(for path: String) -> Int64 {
     if isUnsandboxed {
@@ -23,7 +25,35 @@ func issueSandboxExtension(for path: String) -> Int64 {
         }
     }
 
+    // worse_query can't reach the mobile home's Library (containermanagerd vends no
+    // token, -6), so hotd0g goes first there and worse_query is only the fallback.
+    if path.hasPrefix("/private/var/mobile/Library/") {
+        let hd = issueHotdogExtension(for: path)
+        if hd > 0 { return hd }
+    }
     return issueUserspaceExtension(for: path)
+}
+
+private var hotdogLoggerSet = false
+
+private func issueHotdogExtension(for path: String) -> Int64 {
+    if !hotdogLoggerSet {
+        hotdogLoggerSet = true
+        hd_set_logger({ (_: UnsafeMutableRawPointer?, msg: UnsafePointer<CChar>?) in
+            if let msg { print("hotd0g: " + String(cString: msg)) }
+        })
+    }
+    guard (hd_connect()["ok"] as? Bool) == true else {
+        print("hotd0g connect failed")
+        return -6
+    }
+    let result = hd_grant_path(path)
+    if (result["ok"] as? Bool) == true {
+        print("access via hotd0g: \(path)")
+        return hotdogHandle
+    }
+    print("hotd0g grant failed: \(result["stage"] ?? "?") \(result["detail"] ?? "")")
+    return -6
 }
 
 private func issueUserspaceExtension(for path: String) -> Int64 {
@@ -123,6 +153,9 @@ func releaseSandboxExtension(_ handle: Int64) {
     }
     if handle == unsandboxedHandle {
         return
+    }
+    if handle == hotdogHandle {
+        return // hotd0g grants are process-wide; nothing to release
     }
     if handle >= kernelHandleBase {
         kernelAccess?.release(handle)

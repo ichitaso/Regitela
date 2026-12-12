@@ -48,9 +48,11 @@ enum CallToneSupport {
         if isUnsandboxed {
             return FileManager.default.fileExists(atPath: callToneDirectory + "/StopDisclosure.caf")
         }
-        if isKernelOnly { return true }
+        // Sandboxed: hotd0g reaches CallServices on iOS 15.0-27.3. Call recording
+        // itself ships from iOS 18.1, so there is nothing to silence below that.
         let version = ProcessInfo.processInfo.operatingSystemVersion
-        return version.majorVersion == 27 && version.minorVersion <= 2
+        if version.majorVersion == 27 { return version.minorVersion <= 3 }
+        return version.majorVersion >= 18 && version.majorVersion <= 26
     }
 }
 
@@ -411,6 +413,7 @@ struct CallToneView: View {
     @State private var failed = false
     @State private var hasBackup = CallToneManager.hasBackup
     @State private var confirming = false
+    @State private var busy = false
 
     var body: some View {
         Form {
@@ -432,10 +435,11 @@ struct CallToneView: View {
 
             Section {
                 Button("Silence") { confirming = true }
-                    .disabled(mode == .on || mode == .unknown)
+                    .disabled(busy || mode == .on || mode == .unknown)
                 Button("Restore Original", role: .destructive) { restore() }
-                    .disabled(mode == .off || mode == .unknown)
+                    .disabled(busy || mode == .off || mode == .unknown)
                 Button("Refresh") { refresh() }
+                    .disabled(busy)
             } footer: {
                 Text("The original tones are backed up to this app's Documents folder before they are replaced, and every write is read back to check it. iOS may put the original tones back after an update or a language change; silence them again if so.")
                     .font(.caption)
@@ -476,42 +480,61 @@ struct CallToneView: View {
         print("calltone: " + message)
     }
 
+    private func apply(_ state: CallToneState) {
+        switch state {
+        case .original: mode = .off
+        case .silenced: mode = .on
+        case .partial: mode = .partial
+        }
+    }
+
+    // The hotd0g route blocks on XPC round trips, so the work runs off the main thread.
     private func refresh() {
-        hasBackup = CallToneManager.hasBackup
-        do {
-            switch try CallToneManager.readState() {
-            case .original: mode = .off
-            case .silenced: mode = .on
-            case .partial: mode = .partial
+        busy = true
+        DispatchQueue.global(qos: .userInitiated).async {
+            let backup = CallToneManager.hasBackup
+            let result = Result { try CallToneManager.readState() }
+            DispatchQueue.main.async {
+                hasBackup = backup
+                switch result {
+                case .success(let state): apply(state); status = nil
+                case .failure(let error):
+                    mode = .unknown
+                    report(String(localized: "Failed to read: \(describeError(error))"), failed: true)
+                }
+                busy = false
             }
-            status = nil
-        } catch {
-            mode = .unknown
-            report(String(localized: "Failed to read: \(describeError(error))"), failed: true)
         }
     }
 
     private func silence() {
-        do {
-            report(try CallToneManager.silence(), failed: false)
-        } catch {
-            report(String(localized: "Failed to silence: \(error.localizedDescription)"), failed: true)
+        runChange({ try CallToneManager.silence() }) {
+            String(localized: "Failed to silence: \($0)")
         }
-        refreshKeepingStatus()
     }
 
     private func restore() {
-        do {
-            report(try CallToneManager.restore(), failed: false)
-        } catch {
-            report(String(localized: "Failed to restore: \(error.localizedDescription)"), failed: true)
+        runChange({ try CallToneManager.restore() }) {
+            String(localized: "Failed to restore: \($0)")
         }
-        refreshKeepingStatus()
     }
 
-    private func refreshKeepingStatus() {
-        let kept = (status, failed)
-        refresh()
-        if mode != .unknown { (status, failed) = kept }
+    private func runChange(_ action: @escaping () throws -> String,
+                           failure: @escaping (String) -> String) {
+        busy = true
+        DispatchQueue.global(qos: .userInitiated).async {
+            let message: String
+            let failed: Bool
+            do { message = try action(); failed = false }
+            catch { message = failure(error.localizedDescription); failed = true }
+            let state = try? CallToneManager.readState()
+            let backup = CallToneManager.hasBackup
+            DispatchQueue.main.async {
+                report(message, failed: failed)
+                if let state { apply(state) }
+                hasBackup = backup
+                busy = false
+            }
+        }
     }
 }

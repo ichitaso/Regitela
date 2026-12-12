@@ -1,4 +1,5 @@
 #include "SandboxEscape.h"
+#include "Hotd0gShim.h"
 #include "KernelBackend.h"
 #include "pathleak.h"
 #include "AppNames.h"
