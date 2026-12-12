@@ -62,12 +62,22 @@ private let needsKernel = !isUnsandboxed && ProcessInfo.processInfo.operatingSys
 let isKernelOnly = needsKernel && kernelAccess != nil
 let hasFullAccess = isUnsandboxed || isKernelOnly
 
-// The call recording tones sit under /var/mobile/Library, which only hotd0g (or full
-// access) reaches; offer them for browsing wherever the Call Recording Tone tweak works.
-let callServicesPreset: Preset = (callToneDirectory + "/", false, false)
+// hotd0g reaches the whole mobile home read-write (iOS 15.0-27.3); full access reaches it
+// directly. Browse the three roots it grants (resolved to /rootfs on roothide).
+let hotdogReachable: Bool = {
+    if isUnsandboxed { return true }
+    let v = ProcessInfo.processInfo.operatingSystemVersion
+    if v.majorVersion == 27 { return v.minorVersion <= 3 }
+    return v.majorVersion >= 15 && v.majorVersion <= 26
+}()
+let hotdogRoots: [Preset] = [
+    (resolvedMobilePath("/private/var/mobile/Containers") + "/", false, false),
+    (resolvedMobilePath("/private/var/mobile/Media") + "/", false, false),
+    (resolvedMobilePath("/private/var/mobile/Library") + "/", false, false),
+]
 let directPresets: [Preset] = {
     let base = hasFullAccess ? presetPaths : presetPaths.filter { $0.parentAccess && isIOS27 }
-    return CallToneSupport.isAvailable ? base + [callServicesPreset] : base
+    return hotdogReachable ? base + hotdogRoots : base
 }()
 
 let targetPresets = isIOS27 || hasFullAccess ? directPresets : presetPaths.filter { !$0.iOS27Only }

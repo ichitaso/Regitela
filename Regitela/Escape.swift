@@ -5,6 +5,21 @@ let accessibleGroup: String? = worse_query_group()
 // Installed from the rootless .deb: no sandbox, so extensions aren't needed
 let isUnsandboxed = (try? FileManager.default.contentsOfDirectory(atPath: "/private/var/containers/Shared/SystemGroup")) != nil
 
+// roothide shadows /var/mobile/{Media,Library} with sparse jailbreak copies and mirrors
+// the real root at /rootfs, so there the real tree is always under /rootfs. Rootless and
+// sandboxed builds have no /rootfs and reach the plain path directly.
+private let mobileRootfsPrefix: String = {
+    var isDir: ObjCBool = false
+    if isUnsandboxed,
+       FileManager.default.fileExists(atPath: "/rootfs/private/var/mobile", isDirectory: &isDir),
+       isDir.boolValue {
+        return "/rootfs"
+    }
+    return ""
+}()
+
+func resolvedMobilePath(_ path: String) -> String { mobileRootfsPrefix + path }
+
 private let unsandboxedHandle = Int64.max
 private let geodHandleBase: Int64 = 0x4000000000
 // hotd0g grants are process-wide with no release, so one sentinel covers them all.
@@ -26,12 +41,18 @@ func issueSandboxExtension(for path: String) -> Int64 {
     }
 
     // worse_query can't reach the mobile home's Library (containermanagerd vends no
-    // token, -6), so hotd0g goes first there and worse_query is only the fallback.
-    if path.hasPrefix("/private/var/mobile/Library/") {
+    // token, -6), so hotd0g goes first there. Elsewhere under /var/mobile it is the fallback.
+    let library = "/private/var/mobile/Library"
+    if path == library || path.hasPrefix(library + "/") {
         let hd = issueHotdogExtension(for: path)
         if hd > 0 { return hd }
     }
-    return issueUserspaceExtension(for: path)
+    let handle = issueUserspaceExtension(for: path)
+    if handle < 0 && path.hasPrefix("/private/var/mobile/") {
+        let hd = issueHotdogExtension(for: path)
+        if hd > 0 { return hd }
+    }
+    return handle
 }
 
 private var hotdogLoggerSet = false
