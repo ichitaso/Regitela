@@ -6,7 +6,7 @@ import UniformTypeIdentifiers
 // MARK: - Open As
 
 enum FileViewMode: CaseIterable, Identifiable {
-    case text, hex, plist, preview
+    case text, hex, plist, sqlite, preview
 
     var id: Self { self }
 
@@ -15,6 +15,7 @@ enum FileViewMode: CaseIterable, Identifiable {
         case .text: "Text"
         case .hex: "Hex"
         case .plist: "Property List"
+        case .sqlite: "SQLite"
         case .preview: "Quick Look"
         }
     }
@@ -24,6 +25,7 @@ enum FileViewMode: CaseIterable, Identifiable {
         case .text: "doc.text"
         case .hex: "number"
         case .plist: "list.bullet.indent"
+        case .sqlite: "cylinder"
         case .preview: "eye"
         }
     }
@@ -39,6 +41,7 @@ enum FileViewMode: CaseIterable, Identifiable {
             return try? handle.read(upToCount: 65536)
         } ?? Data()
 
+        if head.starts(with: Array("SQLite format 3\0".utf8)) { return .sqlite }
         if head.starts(with: Array("bplist".utf8)) { return .plist }
         let ext = url.pathExtension.lowercased()
         if ext == "plist" { return .plist }
@@ -71,6 +74,7 @@ struct FileOpenView: View {
             case .text: FileEditorView(url: url)
             case .hex: HexView(url: url)
             case .plist: PlistEditorView(url: url)
+            case .sqlite: SQLiteView(url: url)
             case .preview: QuickLookView(url: url)
             case nil: ProgressView()
             }
@@ -111,6 +115,7 @@ struct FileOpenView: View {
 }
 
 func fileIcon(for url: URL) -> String {
+    if ["db", "sqlite", "sqlite3", "sqlitedb"].contains(url.pathExtension.lowercased()) { return "cylinder" }
     guard let type = UTType(filenameExtension: url.pathExtension) else { return "doc" }
     if type.conforms(to: .image) { return "photo" }
     if type.conforms(to: .movie) { return "film" }
