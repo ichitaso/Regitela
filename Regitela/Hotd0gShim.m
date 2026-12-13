@@ -880,7 +880,35 @@ static BOOL FPCarrier(NSData **outBookmark, NSString **outBlob, NSString **outDo
             L(@"carrier: ready (%lu bytes, blob %lu chars)",
               (unsigned long)bookmark.length, (unsigned long)blob.length);
         } else {
-            L(@"carrier: no usable file-provider identifier (%@)", error ?: @"missing key 0x2070");
+            // iCloud Drive off: no CloudDocs carrier. Bookmark a file in our own Documents,
+            // strip the records that pin it to its real path (otherwise the daemon resolves the
+            // known path instead of the forged fp: id), and synthesize the prefix and domain the
+            // daemon ignores. The provider and item in the later 0x2070 forge decide the grant.
+            L(@"carrier: no iCloud Drive identifier (%@), building a local carrier", error ?: @"missing key 0x2070");
+            NSString *docs = NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES).firstObject;
+            NSString *file = [docs stringByAppendingPathComponent:@".carrier"];
+            NSFileManager *files = [NSFileManager defaultManager];
+            if (![files fileExistsAtPath:file]) [[NSData data] writeToFile:file atomically:YES];
+            NSString *localError = nil;
+            NSData *local = BookmarkFor(file, &localError);
+            for (NSNumber *stripKey in @[@0xf080, @0xc001, @0xc011, @0xc012]) {
+                NSData *trimmed = RebuildWithKey(local, stripKey.unsignedIntValue, nil, 0, YES, NULL);
+                if (trimmed.length) local = trimmed;
+            }
+            if (local.length) {
+                NSData *localRecord = BMRecordFor(local, 0x2070, NULL);
+                NSArray *localParts = localRecord
+                    ? [[[NSString alloc] initWithData:localRecord encoding:NSUTF8StringEncoding] componentsSeparatedByString:@"/"]
+                    : @[];
+                carrier = local;
+                blob = localParts.count >= 4 ? localParts[1]
+                    : [[NSMutableData dataWithLength:32] base64EncodedStringWithOptions:0];
+                domain = localParts.count >= 4 ? localParts[3] : @"";
+                L(@"carrier: local ready (%lu bytes, %@)", (unsigned long)local.length,
+                  localParts.count >= 4 ? @"own fp id" : @"synthetic id");
+            } else {
+                L(@"carrier: local bookmark failed (%@)", localError ?: @"unknown");
+            }
         }
     });
     if (!carrier) return NO;
