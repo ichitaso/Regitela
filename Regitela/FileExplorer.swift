@@ -223,10 +223,10 @@ struct DirectoryView: View {
             }
         } else {
             NavigationLink {
-                FileEditorView(url: entry.url)
+                FileOpenView(url: entry.url)
             } label: {
                 HStack {
-                    Label(entry.name, systemImage: "doc")
+                    Label(entry.name, systemImage: fileIcon(for: entry.url))
                     Spacer()
                     Text(ByteCountFormatter.string(fromByteCount: entry.size, countStyle: .file))
                         .font(.caption)
@@ -570,9 +570,20 @@ struct FileEditorView: View {
         }
     }
 
+    // In place, then read back: an atomic write needs the folder to be writable and
+    // replaces the file, dropping its owner, mode and flags.
     private func save() {
         do {
-            try text.write(to: url, atomically: true, encoding: .utf8)
+            let data = Data(text.utf8)
+            let file = ContainerPlist(container: url.deletingLastPathComponent().path,
+                                      relativePath: url.lastPathComponent)
+            try file.writeData(data)
+            guard try file.readData() == data else {
+                let name = url.lastPathComponent
+                throw NSError(domain: "Regitela.save", code: 1, userInfo: [
+                    NSLocalizedDescriptionKey: String(localized: "\(name) didn't match after writing.")
+                ])
+            }
             original = text
             status = String(localized: "Saved \(Date().formatted(date: .omitted, time: .standard))")
             print("saved: \(url.path)")
