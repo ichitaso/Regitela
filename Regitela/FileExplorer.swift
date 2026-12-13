@@ -284,31 +284,49 @@ struct DirectoryView: View {
     }
 
     private func load() {
-        let files = FileManager.default
-        do {
-            let names = try files.contentsOfDirectory(atPath: path)
-            var list: [Entry] = []
-            for name in names {
-                let full = (path as NSString).appendingPathComponent(name)
-                var isDir: ObjCBool = false
-                files.fileExists(atPath: full, isDirectory: &isDir)
-                let attrs = try? files.attributesOfItem(atPath: full)
-                let size = (attrs?[.size] as? NSNumber)?.int64Value ?? 0
-                let identifier = isDir.boolValue ? containerIdentifier(atPath: full) : nil
-                list.append(Entry(url: URL(fileURLWithPath: full),
-                                  name: name,
-                                  isDir: isDir.boolValue,
-                                  size: size,
-                                  identifier: identifier))
-            }
-            entries = list.sorted {
-                ($0.isDir ? 0 : 1, $0.title.lowercased()) < ($1.isDir ? 0 : 1, $1.title.lowercased())
-            }
-            error = nil
-        } catch {
-            self.error = String(localized: "Failed to read directory: \(error.localizedDescription)")
+        // readdir's d_type tells folder from file straight from the listing, so a
+        // TCC-protected child (Calendar, CallHistoryDB) is still typed right without
+        // a stat the sandbox would deny.
+        guard let dir = opendir(path) else {
+            self.error = String(localized: "Failed to read directory: \(String(cString: strerror(errno)))")
             entries = []
+            return
         }
+        defer { closedir(dir) }
+
+        var list: [Entry] = []
+        while let entry = readdir(dir) {
+            let name = withUnsafeBytes(of: entry.pointee.d_name) { raw in
+                String(cString: raw.baseAddress!.assumingMemoryBound(to: CChar.self))
+            }
+            if name == "." || name == ".." { continue }
+            let full = (path as NSString).appendingPathComponent(name)
+
+            let isDir: Bool
+            let type = entry.pointee.d_type
+            if type == UInt8(DT_DIR) {
+                isDir = true
+            } else if type == UInt8(DT_LNK) || type == UInt8(DT_UNKNOWN) {
+                var info = stat()
+                isDir = stat(full, &info) == 0 && (info.st_mode & S_IFMT) == S_IFDIR
+            } else {
+                isDir = false
+            }
+
+            var size: Int64 = 0
+            if !isDir {
+                var info = stat()
+                if lstat(full, &info) == 0 { size = Int64(info.st_size) }
+            }
+            let identifier = isDir ? containerIdentifier(atPath: full) : nil
+            list.append(Entry(url: URL(fileURLWithPath: full),
+                              name: name, isDir: isDir, size: size, identifier: identifier))
+        }
+
+        entries = list.sorted {
+            ($0.isDir ? 0 : 1, $0.title.lowercased()) < ($1.isDir ? 0 : 1, $1.title.lowercased())
+        }
+        error = nil
     }
 
     private func delete(at offsets: IndexSet) {
