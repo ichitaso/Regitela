@@ -475,7 +475,7 @@ struct CallToneView: View {
         }
         .navigationTitle("Call Recording Tone")
         .navigationBarTitleDisplayMode(.inline)
-        .confirmationDialog("Silence the recording tones?", isPresented: $confirming, titleVisibility: .visible) {
+        .alert("Silence the recording tones?", isPresented: $confirming) {
             Button("Silence") { silence() }
             Button("Cancel", role: .cancel) { }
         } message: {
