@@ -10,20 +10,9 @@ import CryptoKit
 // AirliftSilence (YiHoooong, MIT). The files are reached through Regitela's own
 // issueSandboxExtension (worse_query on iOS 27.0-27.2.x), not through hotd0g.
 
-private let callToneRelativeDir = "/private/var/mobile/Library/CallServices/Greetings/default"
-
-// roothide redirects /var/mobile to a sparse home; the real tones live under /rootfs.
-// Only probe when unsandboxed: a sandboxed worse_query app can't stat the path until it
-// holds the extension, and there the plain path is already the real one.
-let callToneDirectory: String = {
-    if isUnsandboxed {
-        for base in ["", "/rootfs"] {
-            let dir = base + callToneRelativeDir
-            if FileManager.default.fileExists(atPath: dir + "/StopDisclosure.caf") { return dir }
-        }
-    }
-    return callToneRelativeDir
-}()
+// roothide shadows /var/mobile with a sparse home, so resolvedMobilePath points at the
+// real tree (under /rootfs there, the plain path elsewhere).
+let callToneDirectory = resolvedMobilePath("/private/var/mobile/Library/CallServices/Greetings/default")
 
 struct CallTone {
     let name: String
