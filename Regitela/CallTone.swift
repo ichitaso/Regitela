@@ -276,8 +276,13 @@ enum CallToneManager {
     static func silence() throws -> String {
         try withAccess {
             let current = try readTones()
+            let present = CallTone.all.filter { current[$0.name] != nil }
             if try state(of: current) == .silenced {
-                return String(localized: "The recording tones are already silent.")
+                // Already silent; make sure it's locked so a reboot keeps it that way.
+                let locked = lock(present)
+                return locked
+                    ? String(localized: "The recording tones are already silent and locked.")
+                    : String(localized: "The recording tones are already silent.")
             }
 
             try saveBackup(current)
@@ -294,8 +299,27 @@ enum CallToneManager {
             var hashes = UserDefaults.standard.dictionary(forKey: silencedHashesKey) as? [String: String] ?? [:]
             for (name, data) in targets { hashes[name] = sha256(data) }
             UserDefaults.standard.set(hashes, forKey: silencedHashesKey)
-            return String(localized: "Silenced the recording tones. The originals are backed up.")
+
+            // Lock the silenced tones: iOS rebuilds them at boot otherwise.
+            let locked = lock(present)
+            return locked
+                ? String(localized: "Silenced the recording tones and locked them so a restart keeps them silent. The originals are backed up.")
+                : String(localized: "Silenced the recording tones. The originals are backed up. Couldn't lock them, so iOS may rebuild them after a restart.")
         }
+    }
+
+    // UF_IMMUTABLE on each tone, best-effort; returns whether every one was locked.
+    @discardableResult
+    private static func lock(_ tones: [CallTone]) -> Bool {
+        var allLocked = true
+        for tone in tones {
+            do { try tone.file.setLocked(true) }
+            catch {
+                allLocked = false
+                print("calltone: couldn't lock \(tone.name): \(describeError(error))")
+            }
+        }
+        return allLocked
     }
 
     static func restore() throws -> String {
@@ -316,6 +340,10 @@ enum CallToneManager {
             }
 
             try writeVerified(targets, rollback: current)
+            // Back to stock: unlock every tone so iOS manages them normally again.
+            for tone in CallTone.all where FileManager.default.fileExists(atPath: tone.file.path) {
+                try? tone.file.setLocked(false)
+            }
             UserDefaults.standard.removeObject(forKey: silencedHashesKey)
             return String(localized: "Restored the original recording tones.")
         }
@@ -356,6 +384,7 @@ enum CallToneManager {
             for tone in CallTone.all {
                 guard let data = targets[tone.name] else { continue }
                 touched.append(tone)
+                try? tone.file.setLocked(false) // clear immutable so O_TRUNC can reopen it
                 do {
                     try tone.file.writeData(data)
                 } catch {
@@ -371,6 +400,7 @@ enum CallToneManager {
         } catch {
             for tone in touched {
                 if let original = rollback[tone.name] {
+                    try? tone.file.setLocked(false)
                     try? tone.file.writeData(original)
                     print("calltone: rolled back \(tone.name)")
                 }
@@ -430,7 +460,7 @@ struct CallToneView: View {
                 Button("Refresh") { refresh() }
                     .disabled(busy)
             } footer: {
-                Text("The original tones are backed up to this app's Documents folder before they are replaced, and every write is read back to check it. iOS may put the original tones back after an update or a language change; silence them again if so.")
+                Text("The original tones are backed up to this app's Documents folder before they are replaced, and every write is read back to check it. The silenced tones are locked so iOS can't rebuild them on a restart; an iOS update or a language change can still put the originals back, so silence them again if so.")
                     .font(.caption)
             }
 

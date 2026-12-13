@@ -66,6 +66,23 @@ struct ContainerPlist {
         fsync(fd)
     }
 
+    // iOS rebuilds some files (the call recording tones) at boot and overwrites the change.
+    // UF_IMMUTABLE stops that. Call inside withAccess: the grant also permits chflags.
+    var isLocked: Bool {
+        var st = stat()
+        guard lstat(path, &st) == 0 else { return false }
+        return st.st_flags & UInt32(UF_IMMUTABLE) != 0
+    }
+
+    func setLocked(_ locked: Bool) throws {
+        var st = stat()
+        guard lstat(path, &st) == 0 else { throw posixError("lstat") }
+        let wanted = locked ? (st.st_flags | UInt32(UF_IMMUTABLE))
+                            : (st.st_flags & ~UInt32(UF_IMMUTABLE))
+        if wanted == st.st_flags { return }
+        if chflags(path, wanted) != 0 { throw posixError("chflags") }
+    }
+
     private func posixError(_ syscall: String) -> NSError {
         let code = errno
         let name = String(cString: strerror(code))
