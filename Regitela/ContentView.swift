@@ -70,19 +70,52 @@ let hotdogReachable: Bool = {
     if v.majorVersion == 27 { return v.minorVersion <= 3 }
     return v.majorVersion >= 15 && v.majorVersion <= 26
 }()
+let mobileContainersRoot = resolvedMobilePath("/private/var/mobile/Containers") + "/"
 let hotdogRoots: [Preset] = [
-    (resolvedMobilePath("/private/var/mobile/Containers") + "/", false, false),
+    (mobileContainersRoot, false, false),
     (resolvedMobilePath("/private/var/mobile/Media") + "/", false, false),
     (resolvedMobilePath("/private/var/mobile/Library") + "/", false, false),
 ]
-let directPresets: [Preset] = {
+// The Containers section is the one entry to the mobile Containers tree (by app name),
+// so Browse hides both the Containers root and these individual app folders.
+let mobileContainerSubpaths: Set<String> = [
+    "/private/var/mobile/Containers/Data/Application/",
+    "/private/var/mobile/Containers/Data/InternalDaemon/",
+    "/private/var/mobile/Containers/Data/PluginKitPlugin/",
+    "/private/var/mobile/Containers/Shared/AppGroup/",
+]
+// Only consolidate where the Containers root is verified browsable (roothide, iOS 27);
+// iOS 17/18 and 26 keep their current layout.
+private let consolidateContainers = isUnsandboxed || isIOS27
+
+// Everything this config can open directly, before the Browse declutter.
+let accessiblePresets: [Preset] = {
     let base = hasFullAccess ? presetPaths : presetPaths.filter { $0.parentAccess && isIOS27 }
     return hotdogReachable ? base + hotdogRoots : base
 }()
+// Paths the Containers section can list straight away, without a pathleak scan.
+let directlyListablePaths: Set<String> = Set(accessiblePresets.map { $0.path })
 
-let targetPresets = isIOS27 || hasFullAccess ? directPresets : presetPaths.filter { !$0.iOS27Only }
+let directPresets: [Preset] = consolidateContainers
+    ? accessiblePresets.filter { !mobileContainerSubpaths.contains($0.path) && $0.path != mobileContainersRoot }
+    : accessiblePresets
 
-let leakOnlyPresets = hasFullAccess || needsKernel ? [] : presetPaths.filter { (!$0.iOS27Only || isIOS27) && !($0.parentAccess && isIOS27) }
+let targetPresets = isIOS27 || hasFullAccess ? accessiblePresets : presetPaths.filter { !$0.iOS27Only }
+
+// Containers section: app containers shown by name. On roothide/rootless the mobile
+// folders list directly; on sandboxed iOS 26/27 worse_query or pathleak finds them.
+let leakOnlyPresets: [Preset] = {
+    if needsKernel { return [] }
+    if hasFullAccess {
+        return isUnsandboxed ? presetPaths.filter { mobileContainerSubpaths.contains($0.path) } : []
+    }
+    var leak = presetPaths.filter { (!$0.iOS27Only || isIOS27) && !($0.parentAccess && isIOS27) }
+    if consolidateContainers {  // iOS 27: AppGroup joins this section too
+        let present = Set(leak.map { $0.path })
+        leak += presetPaths.filter { mobileContainerSubpaths.contains($0.path) && !present.contains($0.path) }
+    }
+    return leak
+}()
 
 private struct HomeView: View {
     let console: Console
@@ -174,7 +207,7 @@ private struct HomeView: View {
                 }
             }
 
-            if !leakOnlyPresets.isEmpty {
+            if !leakOnlyPresets.isEmpty && (!isKernelOnly || kernel.unlocked) {
                 Section {
                     ForEach(leakOnlyPresets, id: \.path) { preset in
                         NavigationLink {
@@ -186,7 +219,7 @@ private struct HomeView: View {
                 } header: {
                     Text("Containers")
                 } footer: {
-                    Text("Finds the containers with pathleak, then opens the one you tap. The first scan takes a while.")
+                    Text("Lists app containers by name. Where a path can't be opened directly it uses pathleak, so the first scan can take a while.")
                 }
             }
 

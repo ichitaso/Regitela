@@ -118,7 +118,7 @@ func sortedContainers(_ containers: [FoundContainer]) -> [FoundContainer] {
 }
 
 func findContainers(in parent: String) -> [FoundContainer] {
-    if directPresets.contains(where: { $0.path == parent }) {
+    if directlyListablePaths.contains(parent) {
         return listContainers(in: parent)
     }
     let files = FileManager.default
