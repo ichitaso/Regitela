@@ -2,7 +2,9 @@
 //  Hotd0gShim.m
 //  Regitela
 //
-//  Vendored unchanged from AirBeep (LinkPass888), GPL-3.0.
+//  Vendored from AirBeep (LinkPass888), GPL-3.0, with one Regitela addition:
+//  hd_photos_grant, a Media/Containers route via the Photos file provider
+//  (technique from rooootdev/blobswap, GPL-3.0). Everything else is unchanged.
 //  Based on hotd0g by Simon Münch (lostfnm):
 //  https://github.com/lostfnm/hotd0g
 //
@@ -941,6 +943,32 @@ static NSDictionary *GrantFid(unsigned long long inode) {
                                [NSString stringWithFormat:@"fid=%llu", inode], 8);
 }
 
+// Regitela addition: the iCloud carrier can't leave its own domain, so Media and
+// Containers (unreachable via hd_bookmark_grant) are reached through the Photos
+// provider, whose store sits under Media, by resolving a relative path out of it.
+// Relative forms taken from rooootdev/blobswap (GPL-3.0).
+static NSString *PhotosRelative(NSString *path) {
+    NSString *media = @"/private/var/mobile/Media";
+    NSString *containers = @"/private/var/mobile/Containers";
+    if ([path isEqualToString:media] || [path hasPrefix:[media stringByAppendingString:@"/"]]) {
+        NSString *suffix = path.length > media.length ? [path substringFromIndex:media.length] : @"";
+        return [@"../../../../../Media" stringByAppendingString:suffix];
+    }
+    if ([path isEqualToString:containers] || [path hasPrefix:[containers stringByAppendingString:@"/"]]) {
+        NSString *suffix = path.length > containers.length ? [path substringFromIndex:containers.length + 1] : @"";
+        return [@"../../../../" stringByAppendingString:suffix];
+    }
+    return nil;
+}
+
+static NSDictionary *hd_photos_grant(NSString *path) {
+    NSString *relative = PhotosRelative(path);
+    if (!relative) {
+        return @{ @"ok": @NO, @"stage": @"path", @"detail": @"not under Media or Containers" };
+    }
+    return ProbeProviderDomain(@"com.apple.mobileslideshow.PhotosFileProvider", @"", relative, 8);
+}
+
 static NSString *PathForInode(unsigned long long inode, fsid_t fsid) {
     char buffer[PATH_MAX];
     long length = syscall(SYS_fsgetpath, buffer, sizeof(buffer), &fsid, inode);
@@ -1105,6 +1133,12 @@ NSDictionary *hd_grant_path(NSString *path) {
     if ([canonical isEqualToString:@"/private/var/mobile/Library"] ||
         [canonical hasPrefix:@"/private/var/mobile/Library/"]) {
         return hd_fid_grant(canonical);
+    }
+    if (PhotosRelative(canonical) != nil) {
+        NSDictionary *photos = hd_photos_grant(canonical);
+        if ([photos[@"ok"] boolValue]) return photos;
+        L(@"photos grant failed (%@), trying the bookmark route",
+          photos[@"detail"] ?: @"?");
     }
     return hd_bookmark_grant(canonical);
 }
