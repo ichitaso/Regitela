@@ -52,7 +52,7 @@ iOS 17.0 - 18.7.1、26.0 - 26.7.2、27.0 - 27.2.1 に対応。iOS 17/18 と 26.0
 | インストール方法 | iOS | 備考 |
 |---|---|---|
 | IPA（サイドロード） | 17.0 - 18.7.1 | 先に Unlock が必要。iOS 17 の A10、A18、M4、脱獄済みの端末は非対応 |
-| IPA（サイドロード） | 26.0 - 26.7.2 | Tweak は Unlock 後（26.0.x のみ）。ブラウズと復元は非対応 |
+| IPA（サイドロード） | 26.0 - 26.7.2 | Tweak は Unlock 後（26.0.x のみ）。通話録音のお知らせ音と Media/Library/Containers のブラウズは hotd0g 経由で動作（iOS 26 は未検証）。SystemGroup のブラウズと復元は非対応 |
 | IPA（サイドロード） | 27.0 - 27.2.1 | すべての機能が使えます |
 
 > [!NOTE]
@@ -77,7 +77,7 @@ make package
 2. **Xcode でビルドしたら「Couldn't get access to the container (handle -1)」と表示される。**
    Xcode で署名する際に App Group が含まれていません。Signing & Capabilities で自分のチームに登録した App Group を追加してチェックを入れ、ビルドし直してください。Regitela は entitlements からグループ名を読み取るので、名前は何でも構いません。ログタブに `app group: <グループ名>` と表示されれば正常です。
 3. **iOS 26 で Tweak やブラウズが動作しない。**
-   iOS 26 では、worse_query で SystemGroup のコンテナにアクセスできません。iOS 26.0.x ではカーネルアクセスを解除すると Tweak が使えます。ブラウズには iOS 27、または解除後の iOS 17/18 が必要です。
+   iOS 26 では、worse_query で SystemGroup のコンテナにアクセスできません。iOS 26.0.x ではカーネルアクセスを解除すると Tweak が使えます。通話録音のお知らせ音と、Media・Library・Containers のブラウズは hotd0g を使うため、iOS 26 でも Unlock なしで動作します（サイドロードの iOS 26 では未検証）。SystemGroup のブラウズには iOS 27、または解除後の iOS 17/18 が必要です。
 4. **コンテナのスキャンに時間がかかる。**
    pathleak は inode を総当たりで調べるため、初回のスキャンには時間がかかります。結果はアプリを終了するまで保持されます。
 5. **アプリ名ではなくバンドル ID で表示されるコンテナがある。**

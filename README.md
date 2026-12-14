@@ -52,7 +52,7 @@ Supports iOS 17.0 - 18.7.1, 26.0 - 26.7.2 and 27.0 - 27.2.1. iOS 17/18 and 26.0.
 | Install | iOS | Notes |
 |---|---|---|
 | IPA (sideload) | 17.0 - 18.7.1 | Unlock first. Not on A10 with iOS 17, A18, M4 or jailbroken devices |
-| IPA (sideload) | 26.0 - 26.7.2 | Tweaks after Unlock (26.0.x only). No Browse or Restore |
+| IPA (sideload) | 26.0 - 26.7.2 | Tweaks after Unlock (26.0.x only). Call Recording Tone and the Media/Library/Containers browse work through hotd0g (not tested on iOS 26 yet); no SystemGroup browse or Restore |
 | IPA (sideload) | 27.0 - 27.2.1 | Every feature works |
 
 > [!NOTE]
@@ -77,7 +77,7 @@ To add a region to the list, add an entry to `targetRegions` in `Regitela/Region
 2. **I built it with Xcode and get "Couldn't get access to the container (handle -1)".**
    The App Group was not included when Xcode signed the app. In Signing & Capabilities, add an App Group registered to your team and make sure it is checked, then build again. Any group name works, because Regitela reads it from its entitlements. The Log tab should show `app group: <your group>`.
 3. **The tweaks or Browse don't work on iOS 26.**
-   On iOS 26, worse_query can't reach the SystemGroup containers. On iOS 26.0.x, Unlock kernel access to use the tweaks. Browse needs iOS 27, or iOS 17/18 after Unlock.
+   On iOS 26, worse_query can't reach the SystemGroup containers. On iOS 26.0.x, Unlock kernel access to use the tweaks. The Call Recording Tone and the Media, Library and Containers browse use hotd0g instead, so they work on iOS 26 without the Unlock (not tested on a sideloaded iOS 26 device yet). The SystemGroup browse still needs iOS 27, or iOS 17/18 after Unlock.
 4. **The Containers scan takes a long time.**
    pathleak brute-forces inodes, so the first scan is slow. The results are kept until the app quits.
 5. **Some containers show a bundle ID instead of an app name.**
