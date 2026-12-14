@@ -54,9 +54,10 @@ Supports iOS 17.0 - 18.7.1, 26.0 - 26.7.2 and 27.0 - 27.2.1. iOS 17/18 and 26.0.
 | IPA (sideload) | 17.0 - 18.7.1 | Unlock first. Not on A10 with iOS 17, A18, M4 or jailbroken devices |
 | IPA (sideload) | 26.0 - 26.7.2 | Tweaks after Unlock (26.0.x only). Call Recording Tone and the Media/Library/Containers browse work through hotd0g (not tested on iOS 26 yet); no SystemGroup browse or Restore |
 | IPA (sideload) | 27.0 - 27.2.1 | Every feature works |
+| IPA (sideload) | 27.3 | Call Recording Tone and the Media/Library/Containers browse only, through hotd0g (not tested). worse_query is patched, so the other features don't work |
 
 > [!NOTE]
-> iOS 27.3 patches worse_query. Don't update if you want to keep using Regitela.
+> iOS 27.3 beta 2 patches worse_query, so the tweaks, the SystemGroup browse, Containers, Restore and Advanced stop working there. The Call Recording Tone and the Media/Library/Containers browse use hotd0g, which still works up to iOS 27.3 (not tested). Don't update to 27.3 if you want the worse_query features.
 
 ## Building
 

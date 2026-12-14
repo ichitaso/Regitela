@@ -54,9 +54,10 @@ iOS 17.0 - 18.7.1、26.0 - 26.7.2、27.0 - 27.2.1 に対応。iOS 17/18 と 26.0
 | IPA（サイドロード） | 17.0 - 18.7.1 | 先に Unlock が必要。iOS 17 の A10、A18、M4、脱獄済みの端末は非対応 |
 | IPA（サイドロード） | 26.0 - 26.7.2 | Tweak は Unlock 後（26.0.x のみ）。通話録音のお知らせ音と Media/Library/Containers のブラウズは hotd0g 経由で動作（iOS 26 は未検証）。SystemGroup のブラウズと復元は非対応 |
 | IPA（サイドロード） | 27.0 - 27.2.1 | すべての機能が使えます |
+| IPA（サイドロード） | 27.3 | 通話録音のお知らせ音と Media/Library/Containers のブラウズのみ、hotd0g 経由（未検証）。worse_query が修正され、ほかの機能は動作しません |
 
 > [!NOTE]
-> iOS 27.3 で worse_query が修正されました。使い続けたい場合はアップデートしないでください。
+> iOS 27.3 beta 2 で worse_query が修正され、Tweak、SystemGroup のブラウズ、コンテナ、復元、詳細はそこで使えなくなります。通話録音のお知らせ音と Media/Library/Containers のブラウズは hotd0g を使うため、iOS 27.3 まで引き続き動作します（未検証）。worse_query の機能を使いたい場合は 27.3 にアップデートしないでください。
 
 ## ビルド
 
