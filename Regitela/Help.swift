@@ -25,7 +25,7 @@ struct HelpView: View {
             topic("Call Recording Tone", systemImage: "waveform.slash",
                   "Replaces the tones iOS plays when call recording starts and stops with silence of the same length. The originals are backed up to this app's Documents folder first, every write is read back to check it, and Restore Original puts the backup back. Some places require everyone on a call to be told that it is recorded; use this only where that's allowed.")
             topic("Browse", systemImage: "folder",
-                  "Opens the App Group and system containers directly. Tap a folder to open it or a text file to edit and save it. Swipe left to delete, or long-press an item to rename, copy, move, compress or share it, or to extract a zip file. Use the ••• menu to import files, paste or create a new text file.")
+                  "Opens the App Group and system containers directly. Tap a folder to open it or a text file to edit and save it. Swipe left to delete, or long-press an item to rename, copy, move, compress or share it, or to extract a zip, tar or gz archive. Use the ••• menu to import files, paste or create a new text file.")
             topic("Containers", systemImage: "shippingbox",
                   "Finds the containers of apps, extensions and system services with pathleak, and lists them by app name or bundle ID. The first scan takes a while; the results are kept until the app quits. Tap one to browse it, or search by name.")
             topic("Advanced", systemImage: "wrench.and.screwdriver",

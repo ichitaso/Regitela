@@ -6,7 +6,7 @@ import UniformTypeIdentifiers
 // MARK: - Open As
 
 enum FileViewMode: CaseIterable, Identifiable {
-    case text, hex, plist, sqlite, preview
+    case text, hex, plist, sqlite, macho, preview
 
     var id: Self { self }
 
@@ -16,6 +16,7 @@ enum FileViewMode: CaseIterable, Identifiable {
         case .hex: "Hex"
         case .plist: "Property List"
         case .sqlite: "SQLite"
+        case .macho: "Mach-O"
         case .preview: "Quick Look"
         }
     }
@@ -26,6 +27,7 @@ enum FileViewMode: CaseIterable, Identifiable {
         case .hex: "number"
         case .plist: "list.bullet.indent"
         case .sqlite: "cylinder"
+        case .macho: "cpu"
         case .preview: "eye"
         }
     }
@@ -43,6 +45,7 @@ enum FileViewMode: CaseIterable, Identifiable {
 
         if head.starts(with: Array("SQLite format 3\0".utf8)) { return .sqlite }
         if head.starts(with: Array("bplist".utf8)) { return .plist }
+        if MachOParser.isMachO(head) { return .macho }
         let ext = url.pathExtension.lowercased()
         if ext == "plist" { return .plist }
         if let type = UTType(filenameExtension: ext), previewTypes.contains(where: type.conforms) {
@@ -75,6 +78,7 @@ struct FileOpenView: View {
             case .hex: HexView(url: url)
             case .plist: PlistEditorView(url: url)
             case .sqlite: SQLiteView(url: url)
+            case .macho: MachOView(url: url)
             case .preview: QuickLookView(url: url)
             case nil: ProgressView()
             }
