@@ -256,7 +256,7 @@ struct DirectoryView: View {
         } label: {
             Label("Move", systemImage: "folder")
         }
-        if !entry.isDir && entry.url.pathExtension.lowercased() == "zip" {
+        if !entry.isDir && isExtractable(entry.url) {
             Button {
                 extract(entry)
             } label: {
@@ -452,7 +452,7 @@ struct DirectoryView: View {
                     } else if items.isEmpty {
                         try? files.removeItem(at: staging)
                     } else {
-                        try files.moveItem(at: staging, to: availableURL(for: entry.url.deletingPathExtension().lastPathComponent))
+                        try files.moveItem(at: staging, to: availableURL(for: archiveBaseName(entry.url)))
                     }
                     print("extracted: \(entry.url.path)")
                 } catch {
@@ -493,6 +493,20 @@ struct DirectoryView: View {
             self.error = String(localized: "Failed to create \(name): \(error.localizedDescription)")
         }
     }
+}
+
+private let archiveExtensions: Set<String> = [
+    "zip", "ipa", "tar", "gz", "tgz", "bz2", "tbz", "tbz2", "xz", "txz", "lzma", "zst", "7z", "rar", "cpio", "xar", "deb",
+]
+
+private func isExtractable(_ url: URL) -> Bool {
+    archiveExtensions.contains(url.pathExtension.lowercased())
+}
+
+// "x.tar.gz" -> "x"
+private func archiveBaseName(_ url: URL) -> String {
+    let base = url.deletingPathExtension()
+    return base.pathExtension.lowercased() == "tar" ? base.deletingPathExtension().lastPathComponent : base.lastPathComponent
 }
 
 struct FileEditorView: View {

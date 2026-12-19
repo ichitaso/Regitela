@@ -16,6 +16,7 @@ struct archive_entry;
 struct archive *archive_read_new(void);
 int archive_read_support_format_all(struct archive *);
 int archive_read_support_filter_all(struct archive *);
+int archive_read_support_format_raw(struct archive *);
 int archive_read_open_filename(struct archive *, const char *, size_t);
 int archive_read_next_header(struct archive *, struct archive_entry **);
 int archive_read_data_block(struct archive *, const void **, size_t *, int64_t *);
@@ -116,9 +117,13 @@ NSString *createZip(NSString *sourcePath, NSString *zipPath) {
     return error;
 }
 
-static struct archive *openReader(NSString *archivePath, NSString **error) {
+static struct archive *openReader(NSString *archivePath, BOOL raw, NSString **error) {
     struct archive *reader = archive_read_new();
-    archive_read_support_format_all(reader);
+    if (raw) {
+        archive_read_support_format_raw(reader);
+    } else {
+        archive_read_support_format_all(reader);
+    }
     archive_read_support_filter_all(reader);
     if (archive_read_open_filename(reader, archivePath.fileSystemRepresentation, 65536) != ARCHIVE_OK) {
         *error = errorOf(reader);
@@ -133,9 +138,9 @@ static NSString *entryName(const char *name) {
     return [NSFileManager.defaultManager stringWithFileSystemRepresentation:name length:strlen(name)];
 }
 
-NSString *extractArchiveMapped(NSString *archivePath, NSString *(^mapper)(NSString *name)) {
+static NSString *extract(NSString *archivePath, BOOL raw, NSString *(^mapper)(NSString *name)) {
     NSString *error = nil;
-    struct archive *reader = openReader(archivePath, &error);
+    struct archive *reader = openReader(archivePath, raw, &error);
     if (!reader) return error;
 
     struct archive *writer = archive_write_disk_new();
@@ -150,7 +155,9 @@ NSString *extractArchiveMapped(NSString *archivePath, NSString *(^mapper)(NSStri
             error = errorOf(reader);
             break;
         }
-        NSString *name = entryName(archive_entry_pathname(entry));
+        // A raw entry is named "data"; name it after the archive instead
+        NSString *name = raw ? archivePath.lastPathComponent.stringByDeletingPathExtension
+                             : entryName(archive_entry_pathname(entry));
         NSString *destination = name ? mapper(name) : nil;
         if (!destination) continue;
         const char *hardlink = archive_entry_hardlink(entry);
@@ -183,8 +190,17 @@ NSString *extractArchiveMapped(NSString *archivePath, NSString *(^mapper)(NSStri
     return error;
 }
 
+NSString *extractArchiveMapped(NSString *archivePath, NSString *(^mapper)(NSString *name)) {
+    return extract(archivePath, NO, mapper);
+}
+
 NSString *extractArchive(NSString *archivePath, NSString *destinationPath) {
-    return extractArchiveMapped(archivePath, ^NSString *(NSString *name) {
+    // A bare .gz/.bz2/.xz holds one file, not an archive. Tried as one, text inside
+    // can pass for an mtree listing.
+    NSString *ext = archivePath.pathExtension.lowercaseString;
+    BOOL raw = [@[@"gz", @"bz2", @"xz", @"lzma", @"zst"] containsObject:ext]
+        && ![archivePath.stringByDeletingPathExtension.pathExtension.lowercaseString isEqualToString:@"tar"];
+    return extract(archivePath, raw, ^NSString *(NSString *name) {
         // Finder adds resource forks under __MACOSX
         if ([name hasPrefix:@"__MACOSX/"]) return nil;
         // Entry names, absolute ones too, are placed under the destination
@@ -194,7 +210,7 @@ NSString *extractArchive(NSString *archivePath, NSString *destinationPath) {
 
 NSData *readArchiveMember(NSString *archivePath, NSString *memberName, NSUInteger maxSize) {
     NSString *error = nil;
-    struct archive *reader = openReader(archivePath, &error);
+    struct archive *reader = openReader(archivePath, NO, &error);
     if (!reader) return nil;
 
     NSData *result = nil;
@@ -215,7 +231,7 @@ NSData *readArchiveMember(NSString *archivePath, NSString *memberName, NSUIntege
 
 NSArray<NSString *> *archiveMemberNames(NSString *archivePath) {
     NSString *error = nil;
-    struct archive *reader = openReader(archivePath, &error);
+    struct archive *reader = openReader(archivePath, NO, &error);
     if (!reader) return @[];
 
     NSMutableArray *names = [NSMutableArray array];
