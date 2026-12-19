@@ -55,15 +55,13 @@ func issueSandboxExtension(for path: String) -> Int64 {
     return handle
 }
 
-private var hotdogLoggerSet = false
+// Lazy global: set once, safe from any thread
+private let hotdogLogger: Void = hd_set_logger({ (_: UnsafeMutableRawPointer?, msg: UnsafePointer<CChar>?) in
+    if let msg { print("hotd0g: " + String(cString: msg)) }
+})
 
 private func issueHotdogExtension(for path: String) -> Int64 {
-    if !hotdogLoggerSet {
-        hotdogLoggerSet = true
-        hd_set_logger({ (_: UnsafeMutableRawPointer?, msg: UnsafePointer<CChar>?) in
-            if let msg { print("hotd0g: " + String(cString: msg)) }
-        })
-    }
+    _ = hotdogLogger
     guard (hd_connect()["ok"] as? Bool) == true else {
         print("hotd0g connect failed")
         return -6

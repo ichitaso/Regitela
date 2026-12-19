@@ -2,9 +2,10 @@
 //  Hotd0gShim.m
 //  Regitela
 //
-//  Vendored from AirBeep (LinkPass888), GPL-3.0, with one Regitela addition:
+//  Vendored from AirBeep (LinkPass888), GPL-3.0, with two Regitela additions:
 //  hd_photos_grant, a Media/Containers route via the Photos file provider
-//  (technique from rooootdev/blobswap, GPL-3.0). Everything else is unchanged.
+//  (technique from rooootdev/blobswap, GPL-3.0), and a local carrier in
+//  FPCarrier for when iCloud Drive is off. Everything else is unchanged.
 //  Based on hotd0g by Simon Münch (lostfnm):
 //  https://github.com/lostfnm/hotd0g
 //
