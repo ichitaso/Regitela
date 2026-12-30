@@ -67,15 +67,22 @@ let hasFullAccess = isUnsandboxed || isKernelOnly
 let hotdogReachable: Bool = {
     if isUnsandboxed { return true }
     let v = ProcessInfo.processInfo.operatingSystemVersion
-    if v.majorVersion == 27 { return v.minorVersion <= 3 }
+    if v.majorVersion == 27 { return v.minorVersion <= 4 }
     return v.majorVersion >= 15 && v.majorVersion <= 26
 }()
 let mobileContainersRoot = resolvedMobilePath("/private/var/mobile/Containers") + "/"
-let hotdogRoots: [Preset] = [
-    (mobileContainersRoot, false, false),
-    (resolvedMobilePath("/private/var/mobile/Media") + "/", false, false),
-    (resolvedMobilePath("/private/var/mobile/Library") + "/", false, false),
-]
+// hotd0g's fid route reaches Library only from iOS 26
+let libraryReachable = hasFullAccess || ProcessInfo.processInfo.operatingSystemVersion.majorVersion >= 26
+let hotdogRoots: [Preset] = {
+    var roots: [Preset] = [
+        (mobileContainersRoot, false, false),
+        (resolvedMobilePath("/private/var/mobile/Media") + "/", false, false),
+    ]
+    if libraryReachable {
+        roots.append((resolvedMobilePath("/private/var/mobile/Library") + "/", false, false))
+    }
+    return roots
+}()
 // The Containers section is the one entry to the mobile Containers tree (by app name),
 // so Browse hides both the Containers root and these individual app folders.
 let mobileContainerSubpaths: Set<String> = [
@@ -90,7 +97,11 @@ private let consolidateContainers = isUnsandboxed || isIOS27
 
 // Everything this config can open directly, before the Browse declutter.
 let accessiblePresets: [Preset] = {
-    let base = hasFullAccess ? presetPaths : presetPaths.filter { $0.parentAccess && isIOS27 }
+    var base = hasFullAccess ? presetPaths : presetPaths.filter { $0.parentAccess && isIOS27 }
+    // No route to the System container without worse_query
+    if worseQueryPatched && !hasFullAccess {
+        base = base.filter { !$0.path.hasPrefix("/private/var/containers/Data/") }
+    }
     return hotdogReachable ? base + hotdogRoots : base
 }()
 // Paths the Containers section can list straight away, without a pathleak scan.
@@ -166,26 +177,31 @@ private struct HomeView: View {
                 }
             }
 
-            if (kernelAccess == nil && !needsKernel) || kernel.unlocked {
+            if (kernelAccess == nil && !needsKernel) || kernel.unlocked || hotdogReachable {
+                // Show only the tweaks this device can reach
+                let mgTweaksAvailable = hasFullAccess || kernel.unlocked || isIOS27
+                let callToneAvailable = libraryReachable || kernel.unlocked
                 Section("Tweaks") {
                     NavigationLink {
                         SupervisedView()
                     } label: {
                         Label("Supervised Mode", systemImage: "checkmark.shield")
                     }
-                    NavigationLink {
-                        RegionView()
-                    } label: {
-                        Label("Region", systemImage: "globe")
-                    }
-                    ForEach(GestaltFeature.all.filter(\.isVisible)) { feature in
+                    if mgTweaksAvailable {
                         NavigationLink {
-                            GestaltFeatureView(feature: feature)
+                            RegionView()
                         } label: {
-                            Label(feature.title, systemImage: feature.icon)
+                            Label("Region", systemImage: "globe")
+                        }
+                        ForEach(GestaltFeature.all.filter(\.isVisible)) { feature in
+                            NavigationLink {
+                                GestaltFeatureView(feature: feature)
+                            } label: {
+                                Label(feature.title, systemImage: feature.icon)
+                            }
                         }
                     }
-                    if CallToneSupport.isAvailable {
+                    if CallToneSupport.isAvailable && callToneAvailable {
                         NavigationLink {
                             CallToneView()
                         } label: {

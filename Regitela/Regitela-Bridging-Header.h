@@ -5,3 +5,4 @@
 #include "AppNames.h"
 #include "Archive.h"
 #include "Gestalt.h"
+#include "GestaltRace.h"

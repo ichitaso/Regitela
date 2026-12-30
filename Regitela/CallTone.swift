@@ -40,7 +40,7 @@ enum CallToneSupport {
         // Sandboxed: hotd0g reaches CallServices on iOS 15.0-27.3. Call recording
         // itself ships from iOS 18.1, so there is nothing to silence below that.
         let version = ProcessInfo.processInfo.operatingSystemVersion
-        if version.majorVersion == 27 { return version.minorVersion <= 3 }
+        if version.majorVersion == 27 { return version.minorVersion <= 4 }
         return version.majorVersion >= 18 && version.majorVersion <= 26
     }
 }

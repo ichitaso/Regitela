@@ -648,6 +648,160 @@ static NSString *FPIDMake(NSString *blob, NSString *provider, NSString *domain, 
     return [NSString stringWithFormat:@"fp:/%@/%@/%@/%@", blob, provider, domain, item];
 }
 
+/// Strings of an array record (0x0601 of 0x0101 children), e.g. the path array 0x1004.
+static NSArray<NSString *> *BMArrayStrings(NSData *bookmark, uint32_t key) {
+    BOOL ok = YES;
+    uint32_t header = BMRead32(bookmark, 12, &ok);
+    if (!ok) return nil;
+    uint32_t arrayOffset = BMKeyOffset(bookmark, header, key);
+    if (arrayOffset == UINT32_MAX) return nil;
+    NSUInteger base = header + arrayOffset;
+    uint32_t length = BMRead32(bookmark, base, &ok);
+    uint32_t type = BMRead32(bookmark, base + 4, &ok);
+    if (!ok || type != 0x0601 || base + 8 + length > bookmark.length) return nil;
+    NSMutableArray *out = [NSMutableArray array];
+    for (uint32_t i = 0; i + 4 <= length; i += 4) {
+        uint32_t childOffset = BMRead32(bookmark, base + 8 + i, &ok);
+        if (!ok) return nil;
+        NSUInteger cbase = header + childOffset;
+        uint32_t clen = BMRead32(bookmark, cbase, &ok);
+        if (!ok || cbase + 8 + clen > bookmark.length) return nil;
+        NSString *s = [[NSString alloc] initWithBytes:(const uint8_t *)bookmark.bytes + cbase + 8
+                                               length:clen encoding:NSUTF8StringEncoding];
+        if (!s) return nil;
+        [out addObject:s];
+    }
+    return out;
+}
+
+/// Re-serializes a plain file bookmark with its path-component array (0x1004)
+/// replaced by `components` (volume-relative), dropping the FileProvider id
+/// (0x2070) and the CNID/volume-pin records so the daemon resolves by path. Kept
+/// volume records still anchor the data volume, which also holds the target.
+static NSData *RebuildPlainPath(NSData *source, NSArray<NSString *> *components,
+                                NSString *volumeOverride, NSString **error) {
+    static const uint32_t kDrop[] = {0x2070, 0x1005, 0xf080, 0xc001, 0xc011, 0xc012};
+    BOOL ok = YES;
+    uint32_t header = BMRead32(source, 12, &ok);
+    if (!ok || header < 16 || header > source.length) {
+        if (error) *error = @"bad bookmark header";
+        return nil;
+    }
+
+    NSMutableArray *tocIDs = [NSMutableArray array];
+    NSMutableArray *tocEntries = [NSMutableArray array];
+    BOOL sawPath = NO;
+    uint32_t tocOffset = BMRead32(source, header, &ok);
+    int guard = 0;
+    while (tocOffset && ok && guard++ < 8) {
+        NSUInteger table = header + tocOffset;
+        uint32_t tableID = BMRead32(source, table + 8, &ok);
+        uint32_t next = BMRead32(source, table + 12, &ok);
+        uint32_t count = BMRead32(source, table + 16, &ok);
+        if (!ok || count > 256) { if (error) *error = @"bad TOC"; return nil; }
+        NSMutableArray *entries = [NSMutableArray array];
+        for (uint32_t i = 0; i < count; i++) {
+            NSUInteger entry = table + 20 + i * 12;
+            uint32_t entryKey = BMRead32(source, entry, &ok);
+            uint32_t entryOffset = BMRead32(source, entry + 4, &ok);
+            if (!ok) { if (error) *error = @"bad TOC entry"; return nil; }
+            BOOL drop = NO;
+            for (size_t k = 0; k < sizeof(kDrop) / sizeof(kDrop[0]); k++) {
+                if (entryKey == kDrop[k]) { drop = YES; break; }
+            }
+            if (drop) continue;
+            if (entryKey == 0x1004) sawPath = YES;
+            [entries addObject:@[@(entryKey), @(entryOffset)]];
+        }
+        [tocIDs addObject:@(tableID)];
+        [tocEntries addObject:entries];
+        tocOffset = next;
+    }
+    if (!tocIDs.count) { if (error) *error = @"no TOC"; return nil; }
+    if (!sawPath) {
+        NSMutableArray *primary = tocEntries[0];
+        if (primary.count >= 256) { if (error) *error = @"primary TOC full"; return nil; }
+        [primary addObject:@[@(0x1004u), @(UINT32_MAX)]];
+    }
+
+    NSMutableData *body = [NSMutableData data];
+    uint32_t zero = 0;
+    [body appendBytes:&zero length:4];
+    NSMutableDictionary *memo = [NSMutableDictionary dictionary];
+    BOOL bad = NO;
+
+    NSMutableData *pathOffsets = [NSMutableData data];
+    for (NSString *comp in components) {
+        NSData *s = [comp dataUsingEncoding:NSUTF8StringEncoding];
+        uint32_t off = BMAppend(body, 0x0101, s.bytes, (uint32_t)s.length);
+        uint32_t le = OSSwapHostToLittleInt32(off);
+        [pathOffsets appendBytes:&le length:4];
+    }
+    uint32_t pathArrayOffset = BMAppend(body, 0x0601, pathOffsets.bytes, (uint32_t)pathOffsets.length);
+
+    uint32_t volumeOffset = UINT32_MAX;
+    if (volumeOverride.length) {
+        NSData *v = [volumeOverride dataUsingEncoding:NSUTF8StringEncoding];
+        volumeOffset = BMAppend(body, 0x0101, v.bytes, (uint32_t)v.length);
+    }
+
+    NSMutableArray *newEntries = [NSMutableArray array];
+    for (NSArray *entries in tocEntries) {
+        NSMutableArray *rewritten = [NSMutableArray array];
+        for (NSArray *pair in entries) {
+            uint32_t entryKey = [pair[0] unsignedIntValue];
+            uint32_t entryOffset = [pair[1] unsignedIntValue];
+            uint32_t newOffset;
+            if (entryKey == 0x1004) {
+                newOffset = pathArrayOffset;
+            } else if (entryKey == 0x2002 && volumeOffset != UINT32_MAX) {
+                newOffset = volumeOffset;
+            } else {
+                newOffset = BMEmit(source, header, entryOffset, body, memo, UINT32_MAX, nil, 0, &bad);
+                if (bad) { if (error) *error = @"record walk failed"; return nil; }
+            }
+            [rewritten addObject:@[@(entryKey), @(newOffset)]];
+        }
+        [newEntries addObject:rewritten];
+    }
+
+    NSMutableArray *tocOffsetList = [NSMutableArray array];
+    for (NSUInteger i = 0; i < newEntries.count; i++) {
+        while (body.length % 4) { uint8_t pad = 0; [body appendBytes:&pad length:1]; }
+        [tocOffsetList addObject:@(body.length)];
+        NSArray *entries = newEntries[i];
+        uint32_t count = (uint32_t)entries.count;
+        uint32_t size = 20 + count * 12 - 8;
+        uint32_t magic = 0xfffffffe;
+        uint32_t tableID = [tocIDs[i] unsignedIntValue];
+        uint32_t next = 0;
+        uint32_t value;
+        value = OSSwapHostToLittleInt32(size);    [body appendBytes:&value length:4];
+        value = OSSwapHostToLittleInt32(magic);   [body appendBytes:&value length:4];
+        value = OSSwapHostToLittleInt32(tableID); [body appendBytes:&value length:4];
+        value = OSSwapHostToLittleInt32(next);    [body appendBytes:&value length:4];
+        value = OSSwapHostToLittleInt32(count);   [body appendBytes:&value length:4];
+        for (NSArray *pair in entries) {
+            value = OSSwapHostToLittleInt32([pair[0] unsignedIntValue]); [body appendBytes:&value length:4];
+            value = OSSwapHostToLittleInt32([pair[1] unsignedIntValue]); [body appendBytes:&value length:4];
+            value = 0; [body appendBytes:&value length:4];
+        }
+    }
+    for (NSUInteger i = 0; i + 1 < tocOffsetList.count; i++) {
+        uint32_t nextOffset = OSSwapHostToLittleInt32([tocOffsetList[i + 1] unsignedIntValue]);
+        [body replaceBytesInRange:NSMakeRange([tocOffsetList[i] unsignedIntValue] + 12, 4)
+                        withBytes:&nextOffset length:4];
+    }
+    uint32_t firstTOC = OSSwapHostToLittleInt32([tocOffsetList[0] unsignedIntValue]);
+    [body replaceBytesInRange:NSMakeRange(0, 4) withBytes:&firstTOC length:4];
+
+    NSMutableData *output = [NSMutableData dataWithBytes:source.bytes length:header];
+    [output appendData:body];
+    uint32_t total = OSSwapHostToLittleInt32((uint32_t)output.length);
+    [output replaceBytesInRange:NSMakeRange(4, 4) withBytes:&total length:4];
+    return output;
+}
+
 /// Reads the issued extension class straight out of the token. read-write is
 /// checked FIRST because "read" is a prefix of "read-write".
 static NSString *TokenClass(NSData *token) {
@@ -1150,6 +1304,125 @@ static NSDictionary *hd_bookmark_grant(NSString *path) {
               @"handle": @(handle) };
 }
 
+// Forges the carrier to resolve, by path, to one absolute path and resolves it.
+static NSDictionary *PlainPathTry(NSData *base, NSUInteger prefix, NSString *abs, NSString *volume) {
+    NSArray<NSString *> *absComps = abs.pathComponents;
+    if (absComps.count <= prefix) {
+        return @{ @"ok": @NO, @"stage": @"path", @"detail": @"above the volume root" };
+    }
+    NSArray<NSString *> *comps = [absComps subarrayWithRange:
+                                  NSMakeRange(prefix, absComps.count - prefix)];
+    NSString *forgeError = nil;
+    NSData *forged = RebuildPlainPath(base, comps, volume, &forgeError);
+    if (!forged.length) {
+        return @{ @"ok": @NO, @"stage": @"forge", @"detail": forgeError ?: @"forge failed" };
+    }
+    NSString *url = nil;
+    NSString *error = nil;
+    NSData *scope = nil;
+    BOOL connectionFailure = NO;
+    if (!ResolveWithin(forged, &url, &scope, &error, &connectionFailure, 8, 20)) {
+        return @{ @"ok": @NO,
+                  @"stage": connectionFailure ? @"connect" : @"resolve",
+                  @"detail": error ?: @"no scope token in the reply" };
+    }
+    int64_t handle = ConsumeScope(scope);
+    if (handle < 0) {
+        return @{ @"ok": @NO, @"stage": @"consume", @"detail": @"consume failed" };
+    }
+    NSString *resolved = NormalizedPrivatePath(url);
+    return @{ @"ok": @YES, @"stage": @"done",
+              @"path": resolved.length ? resolved : abs,
+              @"handle": @(handle),
+              @"tokenClass": TokenClass(scope) };
+}
+
+// A plain local bookmark forged to resolve, by path, to a target our app can't
+// reach but siriactionsd can. With no FileProvider id the daemon resolves it as a
+// plain file and mints the extension with its own grants (which include the
+// configurationprofiles system group), not a provider's. If the exact target does
+// not resolve (e.g. the leaf dir is absent), it walks up to the container root so
+// we learn the deepest resolvable ancestor and get an extension there.
+static NSDictionary *hd_plainpath_grant(NSString *path) {
+    // CP lives on a different volume than the app container (/private/var/mobile vs
+    // /private/var). A bookmark is anchored to its file's volume, so the carrier
+    // must sit on the TARGET's volume. Bookmark the deepest ancestor of the target
+    // we can reach; its volume identity then matches the target's.
+    NSArray<NSString *> *baseCands = @[@"/private/var/containers/Shared/SystemGroup",
+                                       @"/private/var/containers/Shared",
+                                       @"/private/var/containers",
+                                       @"/private/var"];
+    NSData *base = nil;
+    NSString *basePath = nil;
+    for (NSString *cand in baseCands) {
+        NSString *e = nil;
+        NSData *b = BookmarkFor(cand, &e);
+        if (b.length) {
+            base = b; basePath = cand;
+            L(@"plainpath base=%@ (%lu bytes)", cand, (unsigned long)b.length);
+            break;
+        }
+        L(@"plainpath base %@ failed: %@", cand, e ?: @"?");
+    }
+    if (!base.length) {
+        return @{ @"ok": @NO, @"stage": @"carrier", @"detail": @"no bookmarkable ancestor on target volume" };
+    }
+    NSArray<NSString *> *baseComps = BMArrayStrings(base, 0x1004);
+    if (!baseComps.count) {
+        return @{ @"ok": @NO, @"stage": @"carrier", @"detail": @"no path array in base bookmark" };
+    }
+    NSArray<NSString *> *baseAbs = NormalizedPrivatePath(basePath).pathComponents;
+    if (baseAbs.count < baseComps.count) {
+        return @{ @"ok": @NO, @"stage": @"carrier", @"detail": @"path array longer than abs path" };
+    }
+    NSUInteger prefix = baseAbs.count - baseComps.count;  // volume-root components
+
+    // Candidate ladder: the target, then each ancestor up to the container root.
+    NSString *root = path;
+    NSRange marker = [path rangeOfString:@"systemgroup.com.apple.configurationprofiles"];
+    if (marker.location != NSNotFound) {
+        NSUInteger end = marker.location + marker.length;
+        root = [path substringToIndex:end];
+    }
+    NSMutableArray<NSString *> *ladder = [NSMutableArray array];
+    // siriactionsd issues read-write only when wf_fileIsWritable is YES, which can
+    // differ for a regular file vs its directory; try the known leaf file first.
+    if ([path.lastPathComponent isEqualToString:@"ConfigurationProfiles"]) {
+        [ladder addObject:[path stringByAppendingPathComponent:@"CloudConfigurationDetails.plist"]];
+    }
+    NSString *cursor = path;
+    while (cursor.length >= root.length) {
+        [ladder addObject:cursor];
+        if ([cursor isEqualToString:root]) break;
+        cursor = cursor.stringByDeletingLastPathComponent;
+    }
+
+    NSDictionary *best = nil;      // prefer a read-write grant over a read-only one
+    NSDictionary *last = nil;
+    for (NSString *candidate in ladder) {
+        NSDictionary *r = PlainPathTry(base, prefix, candidate, nil);
+        BOOL rok = [r[@"ok"] boolValue];
+        NSString *cls = r[@"tokenClass"];
+        L(@"plainpath try %@ -> %@ (%@ %@)", candidate,
+          rok ? r[@"path"] : @"-",
+          rok ? cls : r[@"stage"], rok ? @"" : (r[@"detail"] ?: @""));
+        last = r;
+        if (!rok) continue;
+        if ([cls isEqualToString:@"read-write"]) {
+            L(@"grant(plainpath): %@ -> %@ (handle %@, token read-write)", path,
+              r[@"path"], r[@"handle"]);
+            return r;
+        }
+        if (!best) best = r;  // first (deepest) read-only, kept as fallback
+    }
+    if (best) {
+        L(@"grant(plainpath): %@ -> %@ (handle %@, token %@) [read-only fallback]", path,
+          best[@"path"], best[@"handle"], best[@"tokenClass"]);
+        return best;
+    }
+    return last ?: @{ @"ok": @NO, @"stage": @"path", @"detail": @"no candidate" };
+}
+
 NSDictionary *hd_grant_path(NSString *path) {
     if (!path.length) {
         return @{ @"ok": @NO, @"stage": @"path", @"detail": @"empty path" };
@@ -1159,6 +1432,9 @@ NSDictionary *hd_grant_path(NSString *path) {
 
     NSString *canonical = NormalizedPrivatePath([path stringByStandardizingPath]);
     L(@"grant: %@", canonical);
+    if ([canonical hasPrefix:@"/private/var/containers/"]) {
+        return hd_plainpath_grant(canonical);
+    }
     if ([canonical isEqualToString:@"/private/var/mobile/Library"] ||
         [canonical hasPrefix:@"/private/var/mobile/Library/"]) {
         return hd_fid_grant(canonical);

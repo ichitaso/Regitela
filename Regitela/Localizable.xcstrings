@@ -3923,108 +3923,108 @@
         }
       }
     },
-    "Changes the country and region code in the MobileGestalt cache to US (LL/A). Reboot to apply; the change stays after later reboots. Restore Original puts back the values saved before the first change.": {
+    "Changes the country and region code in the MobileGestalt cache to a region you choose from the list. Reboot to apply; the change stays after later reboots. Restore Original puts back the values saved before the first change.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "يغيّر رمز البلد والمنطقة في ذاكرة MobileGestalt المؤقتة إلى الولايات المتحدة (LL/A). أعد التشغيل للتطبيق؛ ويبقى التغيير بعد عمليات إعادة التشغيل اللاحقة. يعيد «استعادة الأصل» القيم المحفوظة قبل أول تغيير."
+            "value": "يغيّر رمز البلد والمنطقة في ذاكرة MobileGestalt المؤقتة إلى منطقة تختارها من القائمة. أعد التشغيل للتطبيق؛ ويبقى التغيير بعد عمليات إعادة التشغيل اللاحقة. يعيد «استعادة الأصل» القيم المحفوظة قبل أول تغيير."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ändert Länder- und Regionscode im MobileGestalt-Cache auf US (LL/A). Zum Übernehmen neu starten; die Änderung bleibt auch nach weiteren Neustarts erhalten. „Original wiederherstellen“ setzt die vor der ersten Änderung gesicherten Werte zurück."
+            "value": "Ändert Länder- und Regionscode im MobileGestalt-Cache auf eine Region, die du aus der Liste wählst. Zum Übernehmen neu starten; die Änderung bleibt auch nach weiteren Neustarts erhalten. „Original wiederherstellen“ setzt die vor der ersten Änderung gesicherten Werte zurück."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Changes the country and region code in the MobileGestalt cache to US (LL/A). Reboot to apply; the change stays after later reboots. Restore Original puts back the values saved before the first change."
+            "value": "Changes the country and region code in the MobileGestalt cache to a region you choose from the list. Reboot to apply; the change stays after later reboots. Restore Original puts back the values saved before the first change."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cambia el código de país y región de la caché de MobileGestalt a US (LL/A). Reinicia para aplicar; el cambio se mantiene tras reinicios posteriores. «Restaurar original» devuelve los valores guardados antes del primer cambio."
+            "value": "Cambia el código de país y región de la caché de MobileGestalt a una región que eliges de la lista. Reinicia para aplicar; el cambio se mantiene tras reinicios posteriores. «Restaurar original» devuelve los valores guardados antes del primer cambio."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Change le code pays et région du cache MobileGestalt en US (LL/A). Redémarrez pour appliquer ; la modification persiste après les redémarrages suivants. « Restaurer l'original » remet les valeurs enregistrées avant la première modification."
+            "value": "Change le code pays et région du cache MobileGestalt pour une région choisie dans la liste. Redémarrez pour appliquer ; la modification persiste après les redémarrages suivants. « Restaurer l'original » remet les valeurs enregistrées avant la première modification."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mengubah kode negara dan wilayah di cache MobileGestalt menjadi AS (LL/A). Mulai ulang untuk menerapkan; perubahan tetap ada setelah mulai ulang berikutnya. Pulihkan Asli mengembalikan nilai yang disimpan sebelum perubahan pertama."
+            "value": "Mengubah kode negara dan wilayah di cache MobileGestalt menjadi wilayah yang Anda pilih dari daftar. Mulai ulang untuk menerapkan; perubahan tetap ada setelah mulai ulang berikutnya. Pulihkan Asli mengembalikan nilai yang disimpan sebelum perubahan pertama."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cambia il codice di paese e regione nella cache di MobileGestalt in USA (LL/A). Riavvia per applicare; la modifica resta anche dopo i riavvii successivi. Ripristina originale rimette i valori salvati prima della prima modifica."
+            "value": "Cambia il codice di paese e regione nella cache di MobileGestalt in una regione scelta dall’elenco. Riavvia per applicare; la modifica resta anche dopo i riavvii successivi. Ripristina originale rimette i valori salvati prima della prima modifica."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "MobileGestalt キャッシュの国と地域コードを US (LL/A) に変更します。再起動で反映され、その後の再起動でも元に戻りません。「元に戻す」で、最初の変更の前に保存した値に戻せます。"
+            "value": "MobileGestalt キャッシュの国と地域コードを、一覧から選んだ地域に変更します。再起動で反映され、その後の再起動でも元に戻りません。「元に戻す」で、最初の変更の前に保存した値に戻せます。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "MobileGestalt 캐시의 국가 및 지역 코드를 US (LL/A)로 변경합니다. 재부팅하면 적용되며 이후 재부팅해도 유지됩니다. '원래대로 복원'으로 첫 변경 전에 저장한 값으로 되돌릴 수 있습니다."
+            "value": "MobileGestalt 캐시의 국가 및 지역 코드를 목록에서 선택한 지역으로 변경합니다. 재부팅하면 적용되며 이후 재부팅해도 유지됩니다. '원래대로 복원'으로 첫 변경 전에 저장한 값으로 되돌릴 수 있습니다."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wijzigt de land- en regiocode in de MobileGestalt-cache naar VS (LL/A). Herstart om toe te passen; de wijziging blijft na latere herstarts behouden. Origineel herstellen zet de waarden terug die vóór de eerste wijziging zijn bewaard."
+            "value": "Wijzigt de land- en regiocode in de MobileGestalt-cache naar een regio die je in de lijst kiest. Herstart om toe te passen; de wijziging blijft na latere herstarts behouden. Origineel herstellen zet de waarden terug die vóór de eerste wijziging zijn bewaard."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Altera o código de país e região no cache do MobileGestalt para US (LL/A). Reinicie para aplicar; a alteração permanece após reinícios posteriores. \"Restaurar original\" devolve os valores salvos antes da primeira alteração."
+            "value": "Altera o código de país e região no cache do MobileGestalt para uma região escolhida na lista. Reinicie para aplicar; a alteração permanece após reinícios posteriores. \"Restaurar original\" devolve os valores salvos antes da primeira alteração."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Меняет код страны и региона в кэше MobileGestalt на US (LL/A). Для применения перезагрузите устройство; изменение сохраняется и после последующих перезагрузок. «Восстановить исходное» возвращает значения, сохранённые перед первым изменением."
+            "value": "Меняет код страны и региона в кэше MobileGestalt на регион, выбранный из списка. Для применения перезагрузите устройство; изменение сохраняется и после последующих перезагрузок. «Восстановить исходное» возвращает значения, сохранённые перед первым изменением."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "เปลี่ยนรหัสประเทศและภูมิภาคในแคช MobileGestalt เป็นสหรัฐอเมริกา (LL/A) รีบูตเพื่อให้มีผล และการเปลี่ยนแปลงจะยังคงอยู่หลังรีบูตครั้งต่อไป คืนค่าเดิมจะนำค่าที่บันทึกไว้ก่อนการเปลี่ยนแปลงครั้งแรกกลับมา"
+            "value": "เปลี่ยนรหัสประเทศและภูมิภาคในแคช MobileGestalt เป็นภูมิภาคที่คุณเลือกจากรายการ รีบูตเพื่อให้มีผล และการเปลี่ยนแปลงจะยังคงอยู่หลังรีบูตครั้งต่อไป คืนค่าเดิมจะนำค่าที่บันทึกไว้ก่อนการเปลี่ยนแปลงครั้งแรกกลับมา"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "MobileGestalt önbelleğindeki ülke ve bölge kodunu ABD (LL/A) olarak değiştirir. Uygulamak için yeniden başlatın; değişiklik sonraki yeniden başlatmalarda da kalır. Orijinali Geri Yükle, ilk değişiklikten önce kaydedilen değerleri geri koyar."
+            "value": "MobileGestalt önbelleğindeki ülke ve bölge kodunu listeden seçtiğiniz bölge olarak değiştirir. Uygulamak için yeniden başlatın; değişiklik sonraki yeniden başlatmalarda da kalır. Orijinali Geri Yükle, ilk değişiklikten önce kaydedilen değerleri geri koyar."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Đổi mã quốc gia và khu vực trong bộ nhớ đệm MobileGestalt sang US (LL/A). Khởi động lại để áp dụng; thay đổi vẫn giữ sau các lần khởi động lại sau đó. \"Khôi phục ban đầu\" trả lại các giá trị đã lưu trước lần thay đổi đầu tiên."
+            "value": "Đổi mã quốc gia và khu vực trong bộ nhớ đệm MobileGestalt sang khu vực bạn chọn trong danh sách. Khởi động lại để áp dụng; thay đổi vẫn giữ sau các lần khởi động lại sau đó. \"Khôi phục ban đầu\" trả lại các giá trị đã lưu trước lần thay đổi đầu tiên."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "将 MobileGestalt 缓存中的国家和地区代码更改为 US (LL/A)。重启后生效，之后再重启也会保留。“恢复原始值”可还原首次更改前保存的值。"
+            "value": "将 MobileGestalt 缓存中的国家和地区代码更改为你从列表中选择的地区。重启后生效，之后再重启也会保留。“恢复原始值”可还原首次更改前保存的值。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "將 MobileGestalt 快取中的國家與地區代碼更改為 US (LL/A)。重新開機後生效，之後再重新開機也會保留。「恢復原始值」可還原首次變更前儲存的值。"
+            "value": "將 MobileGestalt 快取中的國家與地區代碼更改為你從列表中選擇的地區。重新開機後生效，之後再重新開機也會保留。「恢復原始值」可還原首次變更前儲存的值。"
           }
         }
       }
@@ -14841,108 +14841,108 @@
         }
       }
     },
-    "Regitela uses the worse_query sandbox escape to read and change files outside its own sandbox, without a jailbreak. It works on iOS 17, 18, 26 and 27. Browse isn't available on iOS 26. The Tweaks work on iOS 27, and on supported iOS 26.0.x devices after you Unlock kernel access. On iOS 17 and 18, Unlock kernel access on a supported device to use the Tweaks, Browse and Advanced. On a rootless jailbreak (iOS 17 or later), install the .deb instead: it runs without a sandbox, so every feature works. Based on worse_query by forcequit (GPLv3).": {
+    "Regitela uses the worse_query and hotd0g sandbox escapes to read and change files outside its own sandbox, without a jailbreak. It works on iOS 17, 18, 26 and 27, and shows only the features your device can use. Region, Charge Limit, Always On Display and Tap to Wake need iOS 27, or kernel access unlocked on a supported iOS 17, 18 or 26.0.x device. On a rootless jailbreak (iOS 17 or later), install the .deb instead: it runs without a sandbox, so every feature works. Based on worse_query by forcequit (GPLv3).": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "يستخدم Regitela ثغرة الهروب من صندوق الحماية worse_query لقراءة الملفات خارج صندوق الحماية الخاص به وتغييرها، دون كسر حماية. يعمل على iOS 17 و18 و26 و27. التصفح غير متاح على iOS 26. تعمل التعديلات على iOS 27، وعلى أجهزة iOS 26.0.x المدعومة بعد إلغاء قفل الوصول إلى النواة. على iOS 17 و18، ألغِ قفل الوصول إلى النواة على جهاز مدعوم لاستخدام التعديلات والتصفح والخيارات المتقدمة. على كسر حماية rootless (iOS 17 أو أحدث)، ثبّت ملف ‎.deb بدلاً من ذلك: يعمل دون صندوق حماية، لذا تعمل جميع الميزات. مبني على worse_query بواسطة forcequit (GPLv3)."
+            "value": "يستخدم Regitela ثغرتي الهروب من صندوق الحماية worse_query وhotd0g لقراءة الملفات خارج صندوق الحماية الخاص به وتغييرها، دون كسر حماية. يعمل على iOS 17 و18 و26 و27، ويعرض فقط الميزات التي يمكن لجهازك استخدامها. تتطلب المنطقة وحد الشحن والشاشة الدائمة التشغيل والضغط للتنبيه iOS 27، أو إلغاء قفل الوصول إلى النواة على جهاز مدعوم يعمل بنظام iOS 17 أو 18 أو 26.0.x. على كسر حماية rootless (iOS 17 أو أحدث)، ثبّت ملف ‎.deb بدلاً من ذلك: يعمل دون صندوق حماية، لذا تعمل جميع الميزات. مبني على worse_query بواسطة forcequit (GPLv3)."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Regitela nutzt den worse_query-Sandbox-Ausbruch, um ohne Jailbreak Dateien außerhalb der eigenen Sandbox zu lesen und zu ändern. Funktioniert unter iOS 17, 18, 26 und 27. Durchsuchen ist unter iOS 26 nicht verfügbar. Die Anpassungen funktionieren unter iOS 27 sowie auf unterstützten iOS-26.0.x-Geräten, nachdem du den Kernel-Zugriff entsperrt hast. Unter iOS 17 und 18 entsperrst du auf einem unterstützten Gerät den Kernel-Zugriff, um die Anpassungen, Durchsuchen und Erweitert zu nutzen. Bei einem rootless Jailbreak (iOS 17 oder neuer) installiere stattdessen das .deb: Es läuft ohne Sandbox, sodass alle Funktionen verfügbar sind. Basiert auf worse_query von forcequit (GPLv3)."
+            "value": "Regitela nutzt die Sandbox-Ausbrüche worse_query und hotd0g, um ohne Jailbreak Dateien außerhalb der eigenen Sandbox zu lesen und zu ändern. Funktioniert unter iOS 17, 18, 26 und 27 und zeigt nur die Funktionen, die dein Gerät nutzen kann. Region, Ladelimit, Immer an und Zum Aktivieren tippen benötigen iOS 27 oder entsperrten Kernel-Zugriff auf einem unterstützten Gerät mit iOS 17, 18 oder 26.0.x. Bei einem rootless Jailbreak (iOS 17 oder neuer) installiere stattdessen das .deb: Es läuft ohne Sandbox, sodass alle Funktionen verfügbar sind. Basiert auf worse_query von forcequit (GPLv3)."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Regitela uses the worse_query sandbox escape to read and change files outside its own sandbox, without a jailbreak. It works on iOS 17, 18, 26 and 27. Browse isn't available on iOS 26. The Tweaks work on iOS 27, and on supported iOS 26.0.x devices after you Unlock kernel access. On iOS 17 and 18, Unlock kernel access on a supported device to use the Tweaks, Browse and Advanced. On a rootless jailbreak (iOS 17 or later), install the .deb instead: it runs without a sandbox, so every feature works. Based on worse_query by forcequit (GPLv3)."
+            "value": "Regitela uses the worse_query and hotd0g sandbox escapes to read and change files outside its own sandbox, without a jailbreak. It works on iOS 17, 18, 26 and 27, and shows only the features your device can use. Region, Charge Limit, Always On Display and Tap to Wake need iOS 27, or kernel access unlocked on a supported iOS 17, 18 or 26.0.x device. On a rootless jailbreak (iOS 17 or later), install the .deb instead: it runs without a sandbox, so every feature works. Based on worse_query by forcequit (GPLv3)."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Regitela usa el escape de la zona protegida worse_query para leer y cambiar archivos fuera de su propia zona protegida, sin jailbreak. Funciona en iOS 17, 18, 26 y 27. Explorar no está disponible en iOS 26. Los ajustes funcionan en iOS 27 y en dispositivos compatibles con iOS 26.0.x tras desbloquear el acceso al kernel. En iOS 17 y 18, desbloquea el acceso al kernel en un dispositivo compatible para usar los ajustes, Explorar y Avanzado. En un jailbreak rootless (iOS 17 o posterior), instala el .deb en su lugar: se ejecuta sin zona protegida, por lo que todas las funciones están disponibles. Basado en worse_query de forcequit (GPLv3)."
+            "value": "Regitela usa los escapes de la zona protegida worse_query y hotd0g para leer y cambiar archivos fuera de su propia zona protegida, sin jailbreak. Funciona en iOS 17, 18, 26 y 27, y solo muestra las funciones que tu dispositivo puede usar. Región, Límite de carga, Pantalla siempre activa y Tocar para activar requieren iOS 27, o desbloquear el acceso al kernel en un dispositivo compatible con iOS 17, 18 o 26.0.x. En un jailbreak rootless (iOS 17 o posterior), instala el .deb en su lugar: se ejecuta sin zona protegida, por lo que todas las funciones están disponibles. Basado en worse_query de forcequit (GPLv3)."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Regitela utilise l’évasion de bac à sable worse_query pour lire et modifier des fichiers en dehors de son propre bac à sable, sans jailbreak. Fonctionne sous iOS 17, 18, 26 et 27. La navigation n’est pas disponible sous iOS 26. Les réglages fonctionnent sous iOS 27, ainsi que sur les appareils iOS 26.0.x pris en charge après avoir déverrouillé l’accès au noyau. Sous iOS 17 et 18, déverrouillez l’accès au noyau sur un appareil pris en charge pour utiliser les réglages, la navigation et Avancé. Sur un jailbreak rootless (iOS 17 ou plus récent), installez plutôt le .deb : il s’exécute sans bac à sable, donc toutes les fonctions sont disponibles. Basé sur worse_query de forcequit (GPLv3)."
+            "value": "Regitela utilise les évasions de bac à sable worse_query et hotd0g pour lire et modifier des fichiers en dehors de son propre bac à sable, sans jailbreak. Fonctionne sous iOS 17, 18, 26 et 27, et n’affiche que les fonctions utilisables sur votre appareil. Région, Limite de charge, Écran toujours activé et Toucher pour réactiver nécessitent iOS 27, ou l’accès au noyau déverrouillé sur un appareil iOS 17, 18 ou 26.0.x pris en charge. Sur un jailbreak rootless (iOS 17 ou plus récent), installez plutôt le .deb : il s’exécute sans bac à sable, donc toutes les fonctions sont disponibles. Basé sur worse_query de forcequit (GPLv3)."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Regitela menggunakan pelarian sandbox worse_query untuk membaca dan mengubah berkas di luar sandbox-nya sendiri, tanpa jailbreak. Berfungsi di iOS 17, 18, 26, dan 27. Menjelajah tidak tersedia di iOS 26. Tweak berfungsi di iOS 27 dan di perangkat iOS 26.0.x yang didukung setelah Anda Membuka Akses Kernel. Di iOS 17 dan 18, buka akses kernel pada perangkat yang didukung untuk menggunakan Tweak, Jelajahi, dan Lanjutan. Pada jailbreak rootless (iOS 17 atau lebih baru), pasang .deb sebagai gantinya: berjalan tanpa sandbox, jadi semua fitur berfungsi. Berdasarkan worse_query oleh forcequit (GPLv3)."
+            "value": "Regitela menggunakan pelarian sandbox worse_query dan hotd0g untuk membaca dan mengubah berkas di luar sandbox-nya sendiri, tanpa jailbreak. Berfungsi di iOS 17, 18, 26, dan 27, dan hanya menampilkan fitur yang dapat digunakan perangkat Anda. Wilayah, Batas Pengisian, Layar Selalu Aktif, dan Ketuk untuk Membangunkan memerlukan iOS 27, atau akses kernel yang sudah dibuka pada perangkat iOS 17, 18, atau 26.0.x yang didukung. Pada jailbreak rootless (iOS 17 atau lebih baru), pasang .deb sebagai gantinya: berjalan tanpa sandbox, jadi semua fitur berfungsi. Berdasarkan worse_query oleh forcequit (GPLv3)."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Regitela usa l’evasione dalla sandbox worse_query per leggere e modificare file al di fuori della propria sandbox, senza jailbreak. Funziona su iOS 17, 18, 26 e 27. Sfoglia non è disponibile su iOS 26. I tweak funzionano su iOS 27 e su dispositivi iOS 26.0.x supportati dopo aver sbloccato l’accesso al kernel. Su iOS 17 e 18, sblocca l’accesso al kernel su un dispositivo supportato per usare i tweak, Sfoglia e Avanzate. Con un jailbreak rootless (iOS 17 o successivo), installa invece il .deb: viene eseguito senza sandbox, quindi tutte le funzioni sono disponibili. Basato su worse_query di forcequit (GPLv3)."
+            "value": "Regitela usa le evasioni dalla sandbox worse_query e hotd0g per leggere e modificare file al di fuori della propria sandbox, senza jailbreak. Funziona su iOS 17, 18, 26 e 27 e mostra solo le funzioni che il dispositivo può usare. Regione, Limite di carica, Display sempre attivo e Tocca per riattivare richiedono iOS 27, oppure l’accesso al kernel sbloccato su un dispositivo iOS 17, 18 o 26.0.x supportato. Con un jailbreak rootless (iOS 17 o successivo), installa invece il .deb: viene eseguito senza sandbox, quindi tutte le funzioni sono disponibili. Basato su worse_query di forcequit (GPLv3)."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Regitela は worse_query サンドボックス脱出を使い、脱獄なしで自身のサンドボックス外のファイルを読み書きします。iOS 17、18、26、27 で動作します。iOS 26 ではブラウズは使えません。Tweak は iOS 27、および対応する iOS 26.0.x 端末ではカーネルアクセスを解除したあとに動作します。iOS 17 と 18 では、対応する端末でカーネルアクセスを解除すると Tweak、ブラウズ、詳細が使えます。rootless 脱獄（iOS 17 以降）では代わりに .deb をインストールしてください。サンドボックスなしで動くため、すべての機能が使えます。forcequit による worse_query をベースにしています（GPLv3）。"
+            "value": "Regitela は worse_query と hotd0g のサンドボックス脱出を使い、脱獄なしで自身のサンドボックス外のファイルを読み書きします。iOS 17、18、26、27 で動作し、その端末で使える機能だけを表示します。地域、充電上限、常時表示、タップでスリープ解除には、iOS 27、または対応する iOS 17、18、26.0.x 端末でカーネルアクセスの解除が必要です。rootless 脱獄（iOS 17 以降）では代わりに .deb をインストールしてください。サンドボックスなしで動くため、すべての機能が使えます。forcequit による worse_query をベースにしています（GPLv3）。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Regitela는 worse_query 샌드박스 탈출을 사용하여 탈옥 없이 자체 샌드박스 외부의 파일을 읽고 변경합니다. iOS 17, 18, 26, 27에서 작동합니다. iOS 26에서는 둘러보기를 사용할 수 없습니다. 트윅은 iOS 27에서, 그리고 지원되는 iOS 26.0.x 기기에서는 커널 접근을 잠금 해제한 후에 작동합니다. iOS 17과 18에서는 지원되는 기기에서 커널 접근을 잠금 해제하면 트윅, 둘러보기, 고급을 사용할 수 있습니다. rootless 탈옥(iOS 17 이상)에서는 대신 .deb를 설치하세요. 샌드박스 없이 실행되므로 모든 기능이 작동합니다. forcequit의 worse_query 기반(GPLv3)."
+            "value": "Regitela는 worse_query와 hotd0g 샌드박스 탈출을 사용하여 탈옥 없이 자체 샌드박스 외부의 파일을 읽고 변경합니다. iOS 17, 18, 26, 27에서 작동하며, 기기에서 사용할 수 있는 기능만 표시합니다. 지역, 충전 한도, 상시표시형 디스플레이, 탭하여 깨우기를 사용하려면 iOS 27이 필요하거나, 지원되는 iOS 17, 18 또는 26.0.x 기기에서 커널 접근을 잠금 해제해야 합니다. rootless 탈옥(iOS 17 이상)에서는 대신 .deb를 설치하세요. 샌드박스 없이 실행되므로 모든 기능이 작동합니다. forcequit의 worse_query 기반(GPLv3)."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Regitela gebruikt de worse_query-sandboxontsnapping om zonder jailbreak bestanden buiten de eigen sandbox te lezen en te wijzigen. Werkt op iOS 17, 18, 26 en 27. Bladeren is niet beschikbaar op iOS 26. De tweaks werken op iOS 27 en op ondersteunde iOS 26.0.x-apparaten nadat je Kerneltoegang hebt ontgrendeld. Op iOS 17 en 18 ontgrendel je Kerneltoegang op een ondersteund apparaat om de tweaks, Bladeren en Geavanceerd te gebruiken. Bij een rootless jailbreak (iOS 17 of nieuwer) installeer je in plaats daarvan de .deb: die draait zonder sandbox, dus alle functies werken. Gebaseerd op worse_query van forcequit (GPLv3)."
+            "value": "Regitela gebruikt de sandboxontsnappingen worse_query en hotd0g om zonder jailbreak bestanden buiten de eigen sandbox te lezen en te wijzigen. Werkt op iOS 17, 18, 26 en 27 en toont alleen de functies die je apparaat kan gebruiken. Regio, Laadlimiet, Altijd-aan-scherm en Tik om te activeren vereisen iOS 27, of ontgrendelde Kerneltoegang op een ondersteund apparaat met iOS 17, 18 of 26.0.x. Bij een rootless jailbreak (iOS 17 of nieuwer) installeer je in plaats daarvan de .deb: die draait zonder sandbox, dus alle functies werken. Gebaseerd op worse_query van forcequit (GPLv3)."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O Regitela usa o escape de sandbox worse_query para ler e alterar arquivos fora da própria sandbox, sem jailbreak. Funciona no iOS 17, 18, 26 e 27. Navegar não está disponível no iOS 26. Os ajustes funcionam no iOS 27 e em dispositivos iOS 26.0.x compatíveis após desbloquear o acesso ao kernel. No iOS 17 e 18, desbloqueie o acesso ao kernel em um dispositivo compatível para usar os ajustes, Navegar e Avançado. Em um jailbreak rootless (iOS 17 ou posterior), instale o .deb: ele é executado sem sandbox, então todos os recursos funcionam. Baseado no worse_query de forcequit (GPLv3)."
+            "value": "O Regitela usa os escapes de sandbox worse_query e hotd0g para ler e alterar arquivos fora da própria sandbox, sem jailbreak. Funciona no iOS 17, 18, 26 e 27 e mostra apenas os recursos que seu dispositivo pode usar. Região, Limite de carga, Tela Sempre Ativa e Tocar para Despertar exigem o iOS 27 ou o acesso ao kernel desbloqueado em um dispositivo compatível com iOS 17, 18 ou 26.0.x. Em um jailbreak rootless (iOS 17 ou posterior), instale o .deb: ele é executado sem sandbox, então todos os recursos funcionam. Baseado no worse_query de forcequit (GPLv3)."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Regitela использует выход из песочницы worse_query, чтобы читать и изменять файлы вне своей песочницы без джейлбрейка. Работает на iOS 17, 18, 26 и 27. Обзор недоступен на iOS 26. Твики работают на iOS 27, а также на поддерживаемых устройствах с iOS 26.0.x после разблокировки доступа к ядру. На iOS 17 и 18 разблокируйте доступ к ядру на поддерживаемом устройстве, чтобы пользоваться твиками, обзором и разделом «Дополнительно». При rootless-джейлбрейке (iOS 17 и новее) установите вместо этого .deb: он работает без песочницы, поэтому доступны все функции. На основе worse_query от forcequit (GPLv3)."
+            "value": "Regitela использует выходы из песочницы worse_query и hotd0g, чтобы читать и изменять файлы вне своей песочницы без джейлбрейка. Работает на iOS 17, 18, 26 и 27 и показывает только те функции, которые доступны на вашем устройстве. Для функций «Регион», «Предел зарядки», «Экран, включенный всегда» и «Касание для выхода из сна» нужна iOS 27 или разблокированный доступ к ядру на поддерживаемом устройстве с iOS 17, 18 или 26.0.x. При rootless-джейлбрейке (iOS 17 и новее) установите вместо этого .deb: он работает без песочницы, поэтому доступны все функции. На основе worse_query от forcequit (GPLv3)."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "Regitela ใช้การหลุดแซนด์บ็อกซ์ worse_query เพื่ออ่านและแก้ไขไฟล์นอกแซนด์บ็อกซ์ของตัวเองโดยไม่ต้องเจลเบรก ใช้งานได้บน iOS 17, 18, 26 และ 27 การเรียกดูใช้ไม่ได้บน iOS 26 การปรับแต่งทำงานบน iOS 27 และบนอุปกรณ์ iOS 26.0.x ที่รองรับหลังจากปลดล็อกการเข้าถึงเคอร์เนล บน iOS 17 และ 18 ให้ปลดล็อกการเข้าถึงเคอร์เนลบนอุปกรณ์ที่รองรับเพื่อใช้การปรับแต่ง การเรียกดู และขั้นสูง บนเจลเบรกแบบ rootless (iOS 17 ขึ้นไป) ให้ติดตั้ง .deb แทน: มันทำงานโดยไม่มีแซนด์บ็อกซ์ ดังนั้นทุกฟีเจอร์จึงใช้งานได้ อิงจาก worse_query โดย forcequit (GPLv3)"
+            "value": "Regitela ใช้การหลุดแซนด์บ็อกซ์ worse_query และ hotd0g เพื่ออ่านและแก้ไขไฟล์นอกแซนด์บ็อกซ์ของตัวเองโดยไม่ต้องเจลเบรก ใช้งานได้บน iOS 17, 18, 26 และ 27 และแสดงเฉพาะฟีเจอร์ที่อุปกรณ์ของคุณใช้ได้ ภูมิภาค ขีดจำกัดการชาร์จ จอภาพเปิดตลอด และแตะเพื่อปลุก ต้องใช้ iOS 27 หรือปลดล็อกการเข้าถึงเคอร์เนลบนอุปกรณ์ iOS 17, 18 หรือ 26.0.x ที่รองรับ บนเจลเบรกแบบ rootless (iOS 17 ขึ้นไป) ให้ติดตั้ง .deb แทน: มันทำงานโดยไม่มีแซนด์บ็อกซ์ ดังนั้นทุกฟีเจอร์จึงใช้งานได้ อิงจาก worse_query โดย forcequit (GPLv3)"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Regitela, jailbreak olmadan kendi sanal alanı dışındaki dosyaları okuyup değiştirmek için worse_query sanal alan kaçışını kullanır. iOS 17, 18, 26 ve 27’de çalışır. Göz atma iOS 26’da kullanılamaz. Ayarlamalar iOS 27’de ve desteklenen iOS 26.0.x cihazlarında Çekirdek Erişimini açtıktan sonra çalışır. iOS 17 ve 18’de ayarlamaları, Göz At’ı ve Gelişmiş’i kullanmak için desteklenen bir cihazda Çekirdek Erişimini açın. rootless jailbreak’te (iOS 17 veya üzeri) bunun yerine .deb’i yükleyin: sanal alan olmadan çalışır, böylece tüm özellikler kullanılabilir. forcequit tarafından geliştirilen worse_query temel alınmıştır (GPLv3)."
+            "value": "Regitela, jailbreak olmadan kendi sanal alanı dışındaki dosyaları okuyup değiştirmek için worse_query ve hotd0g sanal alan kaçışlarını kullanır. iOS 17, 18, 26 ve 27’de çalışır ve yalnızca cihazınızın kullanabildiği özellikleri gösterir. Bölge, Şarj Sınırı, Daima Açık Ekran ve Uyandırmak için Dokun; iOS 27 ya da desteklenen bir iOS 17, 18 veya 26.0.x cihazında açılmış Çekirdek Erişimi gerektirir. rootless jailbreak’te (iOS 17 veya üzeri) bunun yerine .deb’i yükleyin: sanal alan olmadan çalışır, böylece tüm özellikler kullanılabilir. forcequit tarafından geliştirilen worse_query temel alınmıştır (GPLv3)."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Regitela dùng kỹ thuật thoát sandbox worse_query để đọc và thay đổi tệp bên ngoài sandbox của chính nó mà không cần jailbreak. Hoạt động trên iOS 17, 18, 26 và 27. Duyệt không khả dụng trên iOS 26. Các tinh chỉnh hoạt động trên iOS 27 và trên các thiết bị iOS 26.0.x được hỗ trợ sau khi bạn Mở khóa truy cập kernel. Trên iOS 17 và 18, hãy Mở khóa truy cập kernel trên thiết bị được hỗ trợ để dùng các tinh chỉnh, Duyệt và Nâng cao. Trên jailbreak rootless (iOS 17 trở lên), hãy cài đặt .deb thay thế: nó chạy không cần sandbox nên mọi tính năng đều hoạt động. Dựa trên worse_query của forcequit (GPLv3)."
+            "value": "Regitela dùng kỹ thuật thoát sandbox worse_query và hotd0g để đọc và thay đổi tệp bên ngoài sandbox của chính nó mà không cần jailbreak. Hoạt động trên iOS 17, 18, 26 và 27, và chỉ hiển thị các tính năng mà thiết bị của bạn dùng được. Khu vực, Giới hạn sạc, Màn hình luôn bật và Chạm để bật cần iOS 27, hoặc đã Mở khóa truy cập kernel trên thiết bị iOS 17, 18 hay 26.0.x được hỗ trợ. Trên jailbreak rootless (iOS 17 trở lên), hãy cài đặt .deb thay thế: nó chạy không cần sandbox nên mọi tính năng đều hoạt động. Dựa trên worse_query của forcequit (GPLv3)."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Regitela 使用 worse_query 沙盒逃逸，无需越狱即可读取和修改自身沙盒之外的文件。可在 iOS 17、18、26 和 27 上使用。iOS 26 上无法使用浏览。调整在 iOS 27 上可用，在受支持的 iOS 26.0.x 设备上解锁内核访问后也可用。在 iOS 17 和 18 上，在受支持的设备上解锁内核访问后即可使用调整、浏览和高级。在 rootless 越狱（iOS 17 及以上）上请改为安装 .deb：它无需沙盒运行，因此所有功能都可用。基于 forcequit 的 worse_query（GPLv3）。"
+            "value": "Regitela 使用 worse_query 和 hotd0g 沙盒逃逸，无需越狱即可读取和修改自身沙盒之外的文件。可在 iOS 17、18、26 和 27 上使用，并且只显示你的设备可用的功能。地区、充电上限、全天候显示和轻点唤醒需要 iOS 27，或在受支持的 iOS 17、18 或 26.0.x 设备上解锁内核访问。在 rootless 越狱（iOS 17 及以上）上请改为安装 .deb：它无需沙盒运行，因此所有功能都可用。基于 forcequit 的 worse_query（GPLv3）。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Regitela 使用 worse_query 沙盒逃逸，無需越獄即可讀取和修改自身沙盒以外的檔案。可在 iOS 17、18、26 和 27 上使用。iOS 26 上無法使用瀏覽。調整在 iOS 27 上可用，在支援的 iOS 26.0.x 裝置上解鎖核心存取後也可用。在 iOS 17 和 18 上，在支援的裝置上解鎖核心存取後即可使用調整、瀏覽和進階。在 rootless 越獄（iOS 17 以上）上請改為安裝 .deb：它無需沙盒執行，因此所有功能都可用。基於 forcequit 的 worse_query（GPLv3）。"
+            "value": "Regitela 使用 worse_query 和 hotd0g 沙盒逃逸，無需越獄即可讀取和修改自身沙盒以外的檔案。可在 iOS 17、18、26 和 27 上使用，並且只顯示你的裝置可用的功能。地區、充電上限、永遠顯示和點一下來喚醒需要 iOS 27，或在支援的 iOS 17、18 或 26.0.x 裝置上解鎖核心存取。在 rootless 越獄（iOS 17 以上）上請改為安裝 .deb：它無需沙盒執行，因此所有功能都可用。基於 forcequit 的 worse_query（GPLv3）。"
           }
         }
       }
@@ -25653,108 +25653,108 @@
         }
       }
     },
-    "Opens the App Group and system containers directly. Tap a folder to open it or a text file to edit and save it. Swipe left to delete, or long-press an item to rename, copy, move, compress or share it, or to extract a zip, tar or gz archive. Use the ••• menu to import files, paste or create a new text file.": {
+    "Opens App Group and system containers, and the Media and Library folders, directly. Tap a folder to open it or a text file to edit and save it. Swipe left to delete, or long-press an item to rename, copy, move, compress or share it, or to extract a zip, tar or gz archive. Use the ••• menu to import files, paste or create a new text file.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "يفتح حاويات App Group والنظام مباشرة. اضغط على مجلد لفتحه أو على ملف نصي لتعديله وحفظه. اسحب لليسار للحذف، أو اضغط مطولًا على عنصر لإعادة تسميته أو نسخه أو نقله أو ضغطه أو مشاركته، أو لاستخراج أرشيف zip أو tar أو gz. استخدم القائمة ••• لاستيراد الملفات أو اللصق أو إنشاء ملف نصي جديد."
+            "value": "يفتح حاويات App Group والنظام، ومجلدي Media وLibrary، مباشرة. اضغط على مجلد لفتحه أو على ملف نصي لتعديله وحفظه. اسحب لليسار للحذف، أو اضغط مطولًا على عنصر لإعادة تسميته أو نسخه أو نقله أو ضغطه أو مشاركته، أو لاستخراج أرشيف zip أو tar أو gz. استخدم القائمة ••• لاستيراد الملفات أو اللصق أو إنشاء ملف نصي جديد."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Öffnet App-Group- und Systemcontainer direkt. Tippe auf einen Ordner, um ihn zu öffnen, oder auf eine Textdatei, um sie zu bearbeiten und zu sichern. Nach links wischen zum Löschen; lange drücken zum Umbenennen, Kopieren, Bewegen, Komprimieren oder Teilen sowie zum Entpacken eines ZIP-, TAR- oder GZ-Archivs. Über das •••-Menü importierst du Dateien, setzt ein oder legst eine neue Textdatei an."
+            "value": "Öffnet App-Group- und Systemcontainer sowie die Ordner Media und Library direkt. Tippe auf einen Ordner, um ihn zu öffnen, oder auf eine Textdatei, um sie zu bearbeiten und zu sichern. Nach links wischen zum Löschen; lange drücken zum Umbenennen, Kopieren, Bewegen, Komprimieren oder Teilen sowie zum Entpacken eines ZIP-, TAR- oder GZ-Archivs. Über das •••-Menü importierst du Dateien, setzt ein oder legst eine neue Textdatei an."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Opens the App Group and system containers directly. Tap a folder to open it or a text file to edit and save it. Swipe left to delete, or long-press an item to rename, copy, move, compress or share it, or to extract a zip, tar or gz archive. Use the ••• menu to import files, paste or create a new text file."
+            "value": "Opens App Group and system containers, and the Media and Library folders, directly. Tap a folder to open it or a text file to edit and save it. Swipe left to delete, or long-press an item to rename, copy, move, compress or share it, or to extract a zip, tar or gz archive. Use the ••• menu to import files, paste or create a new text file."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abre directamente los contenedores de App Group y del sistema. Toca una carpeta para abrirla o un archivo de texto para editarlo y guardarlo. Desliza a la izquierda para eliminar o mantén pulsado un elemento para renombrarlo, copiarlo, moverlo, comprimirlo o compartirlo, o para extraer un archivo zip, tar o gz. Usa el menú ••• para importar archivos, pegar o crear un archivo de texto nuevo."
+            "value": "Abre directamente los contenedores de App Group y del sistema, y las carpetas Media y Library. Toca una carpeta para abrirla o un archivo de texto para editarlo y guardarlo. Desliza a la izquierda para eliminar o mantén pulsado un elemento para renombrarlo, copiarlo, moverlo, comprimirlo o compartirlo, o para extraer un archivo zip, tar o gz. Usa el menú ••• para importar archivos, pegar o crear un archivo de texto nuevo."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ouvre directement les conteneurs App Group et système. Touchez un dossier pour l'ouvrir ou un fichier texte pour le modifier et l'enregistrer. Balayez vers la gauche pour supprimer, ou touchez longuement un élément pour le renommer, le copier, le déplacer, le compresser ou le partager, ou pour extraire une archive zip, tar ou gz. Utilisez le menu ••• pour importer des fichiers, coller ou créer un fichier texte."
+            "value": "Ouvre directement les conteneurs App Group et système, ainsi que les dossiers Media et Library. Touchez un dossier pour l'ouvrir ou un fichier texte pour le modifier et l'enregistrer. Balayez vers la gauche pour supprimer, ou touchez longuement un élément pour le renommer, le copier, le déplacer, le compresser ou le partager, ou pour extraire une archive zip, tar ou gz. Utilisez le menu ••• pour importer des fichiers, coller ou créer un fichier texte."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Membuka kontainer App Group dan sistem secara langsung. Ketuk folder untuk membukanya atau file teks untuk mengedit dan menyimpannya. Geser ke kiri untuk menghapus, atau tekan lama item untuk mengganti nama, menyalin, memindahkan, mengompres, atau membagikannya, atau untuk mengekstrak arsip zip, tar, atau gz. Gunakan menu ••• untuk mengimpor file, menempel, atau membuat file teks baru."
+            "value": "Membuka kontainer App Group dan sistem, serta folder Media dan Library, secara langsung. Ketuk folder untuk membukanya atau file teks untuk mengedit dan menyimpannya. Geser ke kiri untuk menghapus, atau tekan lama item untuk mengganti nama, menyalin, memindahkan, mengompres, atau membagikannya, atau untuk mengekstrak arsip zip, tar, atau gz. Gunakan menu ••• untuk mengimpor file, menempel, atau membuat file teks baru."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apre direttamente i contenitori App Group e di sistema. Tocca una cartella per aprirla o un file di testo per modificarlo e salvarlo. Scorri a sinistra per eliminare, o tieni premuto un elemento per rinominarlo, copiarlo, spostarlo, comprimerlo o condividerlo, o per estrarre un archivio zip, tar o gz. Usa il menu ••• per importare file, incollare o creare un nuovo file di testo."
+            "value": "Apre direttamente i contenitori App Group e di sistema e le cartelle Media e Library. Tocca una cartella per aprirla o un file di testo per modificarlo e salvarlo. Scorri a sinistra per eliminare, o tieni premuto un elemento per rinominarlo, copiarlo, spostarlo, comprimerlo o condividerlo, o per estrarre un archivio zip, tar o gz. Usa il menu ••• per importare file, incollare o creare un nuovo file di testo."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "App Group とシステムのコンテナを直接開きます。フォルダをタップすると開き、テキストファイルをタップすると編集・保存できます。左にスワイプで削除、長押しで名前変更・コピー・移動・圧縮・共有、zip・tar・gz などの展開ができます。••• メニューからファイルの読み込み、ペースト、新しいテキストファイルの作成ができます。"
+            "value": "App Group とシステムのコンテナ、Media と Library のフォルダを直接開きます。フォルダをタップすると開き、テキストファイルをタップすると編集・保存できます。左にスワイプで削除、長押しで名前変更・コピー・移動・圧縮・共有、zip・tar・gz などの展開ができます。••• メニューからファイルの読み込み、ペースト、新しいテキストファイルの作成ができます。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "App Group과 시스템 컨테이너를 바로 엽니다. 폴더를 탭하면 열리고, 텍스트 파일을 탭하면 편집하고 저장할 수 있습니다. 왼쪽으로 쓸어 삭제하고, 항목을 길게 눌러 이름 변경, 복사, 이동, 압축, 공유를 하거나 zip, tar, gz 등의 압축을 해제할 수 있습니다. ••• 메뉴에서 파일을 가져오거나 붙여넣기를 하거나 새 텍스트 파일을 만들 수 있습니다."
+            "value": "App Group과 시스템 컨테이너, Media 및 Library 폴더를 바로 엽니다. 폴더를 탭하면 열리고, 텍스트 파일을 탭하면 편집하고 저장할 수 있습니다. 왼쪽으로 쓸어 삭제하고, 항목을 길게 눌러 이름 변경, 복사, 이동, 압축, 공유를 하거나 zip, tar, gz 등의 압축을 해제할 수 있습니다. ••• 메뉴에서 파일을 가져오거나 붙여넣기를 하거나 새 텍스트 파일을 만들 수 있습니다."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Opent de App Group- en systeemcontainers direct. Tik op een map om die te openen of op een tekstbestand om het te wijzigen en te bewaren. Veeg naar links om te verwijderen, of houd een onderdeel ingedrukt om de naam te wijzigen, het te kopiëren, te verplaatsen, te comprimeren of te delen, of om een zip-, tar- of gz-archief uit te pakken. Gebruik het •••-menu om bestanden te importeren, te plakken of een nieuw tekstbestand aan te maken."
+            "value": "Opent de App Group- en systeemcontainers en de mappen Media en Library direct. Tik op een map om die te openen of op een tekstbestand om het te wijzigen en te bewaren. Veeg naar links om te verwijderen, of houd een onderdeel ingedrukt om de naam te wijzigen, het te kopiëren, te verplaatsen, te comprimeren of te delen, of om een zip-, tar- of gz-archief uit te pakken. Gebruik het •••-menu om bestanden te importeren, te plakken of een nieuw tekstbestand aan te maken."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abre diretamente os contêineres de App Group e do sistema. Toque numa pasta para abri-la ou num arquivo de texto para editá-lo e salvá-lo. Deslize para a esquerda para apagar, ou toque e segure um item para renomear, copiar, mover, comprimir ou compartilhar, ou para extrair um arquivo zip, tar ou gz. Use o menu ••• para importar arquivos, colar ou criar um novo arquivo de texto."
+            "value": "Abre diretamente os contêineres de App Group e do sistema, e as pastas Media e Library. Toque numa pasta para abri-la ou num arquivo de texto para editá-lo e salvá-lo. Deslize para a esquerda para apagar, ou toque e segure um item para renomear, copiar, mover, comprimir ou compartilhar, ou para extrair um arquivo zip, tar ou gz. Use o menu ••• para importar arquivos, colar ou criar um novo arquivo de texto."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Открывает контейнеры App Group и системные контейнеры напрямую. Нажмите на папку, чтобы открыть её, или на текстовый файл, чтобы изменить и сохранить его. Смахните влево для удаления или нажмите и удерживайте объект, чтобы переименовать, скопировать, переместить, сжать его или поделиться им, а также чтобы распаковать архив zip, tar или gz. Через меню ••• можно импортировать файлы, вставить объект или создать новый текстовый файл."
+            "value": "Открывает контейнеры App Group, системные контейнеры и папки Media и Library напрямую. Нажмите на папку, чтобы открыть её, или на текстовый файл, чтобы изменить и сохранить его. Смахните влево для удаления или нажмите и удерживайте объект, чтобы переименовать, скопировать, переместить, сжать его или поделиться им, а также чтобы распаковать архив zip, tar или gz. Через меню ••• можно импортировать файлы, вставить объект или создать новый текстовый файл."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "เปิดคอนเทนเนอร์ App Group และคอนเทนเนอร์ระบบโดยตรง แตะโฟลเดอร์เพื่อเปิด หรือแตะไฟล์ข้อความเพื่อแก้ไขและบันทึก ปัดไปทางซ้ายเพื่อลบ หรือแตะค้างที่รายการเพื่อเปลี่ยนชื่อ คัดลอก ย้าย บีบอัด หรือแชร์ หรือแตกไฟล์ zip, tar หรือ gz ใช้เมนู ••• เพื่อนำเข้าไฟล์ วาง หรือสร้างไฟล์ข้อความใหม่"
+            "value": "เปิดคอนเทนเนอร์ App Group คอนเทนเนอร์ระบบ และโฟลเดอร์ Media และ Library โดยตรง แตะโฟลเดอร์เพื่อเปิด หรือแตะไฟล์ข้อความเพื่อแก้ไขและบันทึก ปัดไปทางซ้ายเพื่อลบ หรือแตะค้างที่รายการเพื่อเปลี่ยนชื่อ คัดลอก ย้าย บีบอัด หรือแชร์ หรือแตกไฟล์ zip, tar หรือ gz ใช้เมนู ••• เพื่อนำเข้าไฟล์ วาง หรือสร้างไฟล์ข้อความใหม่"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "App Group ve sistem kapsayıcılarını doğrudan açar. Açmak için bir klasöre, düzenleyip kaydetmek için bir metin dosyasına dokunun. Silmek için sola kaydırın; yeniden adlandırmak, kopyalamak, taşımak, sıkıştırmak veya paylaşmak ya da bir zip, tar veya gz arşivini çıkartmak için bir öğeye uzun basın. Dosyaları içe aktarmak, yapıştırmak veya yeni bir metin dosyası oluşturmak için ••• menüsünü kullanın."
+            "value": "App Group ve sistem kapsayıcılarını, Media ve Library klasörlerini doğrudan açar. Açmak için bir klasöre, düzenleyip kaydetmek için bir metin dosyasına dokunun. Silmek için sola kaydırın; yeniden adlandırmak, kopyalamak, taşımak, sıkıştırmak veya paylaşmak ya da bir zip, tar veya gz arşivini çıkartmak için bir öğeye uzun basın. Dosyaları içe aktarmak, yapıştırmak veya yeni bir metin dosyası oluşturmak için ••• menüsünü kullanın."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mở trực tiếp các container App Group và hệ thống. Chạm vào thư mục để mở, chạm vào tệp văn bản để sửa và lưu. Vuốt sang trái để xóa, hoặc chạm và giữ một mục để đổi tên, sao chép, di chuyển, nén hay chia sẻ, hoặc giải nén tệp zip, tar hay gz. Dùng menu ••• để nhập tệp, dán hoặc tạo tệp văn bản mới."
+            "value": "Mở trực tiếp các container App Group và hệ thống, cùng các thư mục Media và Library. Chạm vào thư mục để mở, chạm vào tệp văn bản để sửa và lưu. Vuốt sang trái để xóa, hoặc chạm và giữ một mục để đổi tên, sao chép, di chuyển, nén hay chia sẻ, hoặc giải nén tệp zip, tar hay gz. Dùng menu ••• để nhập tệp, dán hoặc tạo tệp văn bản mới."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "直接打开 App Group 和系统容器。点按文件夹可打开，点按文本文件可编辑并保存。向左轻扫可删除，长按项目可重命名、拷贝、移动、压缩或共享，或解压缩 zip、tar、gz 等文件。通过 ••• 菜单可导入文件、粘贴或新建文本文件。"
+            "value": "直接打开 App Group 和系统容器，以及 Media 和 Library 文件夹。点按文件夹可打开，点按文本文件可编辑并保存。向左轻扫可删除，长按项目可重命名、拷贝、移动、压缩或共享，或解压缩 zip、tar、gz 等文件。通过 ••• 菜单可导入文件、粘贴或新建文本文件。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "直接打開 App Group 與系統容器。點一下資料夾即可打開，點一下文字檔案即可編輯並儲存。向左滑動可刪除，長按項目可重新命名、拷貝、搬移、壓縮或分享，或解壓縮 zip、tar、gz 等檔案。透過 ••• 選單可匯入檔案、貼上或新增文字檔案。"
+            "value": "直接打開 App Group 與系統容器，以及 Media 和 Library 資料夾。點一下資料夾即可打開，點一下文字檔案即可編輯並儲存。向左滑動可刪除，長按項目可重新命名、拷貝、搬移、壓縮或分享，或解壓縮 zip、tar、gz 等檔案。透過 ••• 選單可匯入檔案、貼上或新增文字檔案。"
           }
         }
       }

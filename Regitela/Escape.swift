@@ -24,6 +24,22 @@ private let unsandboxedHandle = Int64.max
 private let geodHandleBase: Int64 = 0x4000000000
 // hotd0g grants are process-wide with no release, so one sentinel covers them all.
 private let hotdogHandle: Int64 = 0x6000000000
+// The MobileGestalt race is kept for the whole run, so it needs only one win.
+private let gestaltRaceHandle: Int64 = 0x7000000000
+private var gestaltRaceWon = false
+
+// iOS 27.3 fixed worse_query; the MobileGestalt cache is still reachable with a race.
+let worseQueryPatched: Bool = {
+    let v = ProcessInfo.processInfo.operatingSystemVersion
+    return v.majorVersion > 27 || (v.majorVersion == 27 && v.minorVersion >= 3)
+}()
+
+// ConfigurationProfiles via plain-path hotd0g when the kernel isn't available
+let hotdogSystemGroup: Bool = {
+    let v = ProcessInfo.processInfo.operatingSystemVersion
+    if v.majorVersion == 27 { return v.minorVersion <= 4 }
+    return v.majorVersion >= 15 && v.majorVersion <= 26
+}()
 
 func issueSandboxExtension(for path: String) -> Int64 {
     if isUnsandboxed {
@@ -44,6 +60,16 @@ func issueSandboxExtension(for path: String) -> Int64 {
     // token, -6), so hotd0g goes first there. Elsewhere under /var/mobile it is the fallback.
     let library = "/private/var/mobile/Library"
     if path == library || path.hasPrefix(library + "/") {
+        let hd = issueHotdogExtension(for: path)
+        if hd > 0 { return hd }
+    }
+    // MobileGestalt cache via the containermanagerd race
+    if path.contains("/systemgroup.com.apple.mobilegestaltcache") && worseQueryPatched {
+        let hd = issueGestaltRaceExtension()
+        if hd > 0 { return hd }
+    }
+    // siriactionsd holds the configurationprofiles group, so plain-path hotd0g reaches it
+    if hotdogSystemGroup && path.contains("/systemgroup.com.apple.configurationprofiles") {
         let hd = issueHotdogExtension(for: path)
         if hd > 0 { return hd }
     }
@@ -73,6 +99,23 @@ private func issueHotdogExtension(for path: String) -> Int64 {
     }
     print("hotd0g grant failed: \(result["stage"] ?? "?") \(result["detail"] ?? "")")
     return -6
+}
+
+private func issueGestaltRaceExtension() -> Int64 {
+    if gestaltRaceWon { return gestaltRaceHandle }
+    guard let group = accessibleGroup else {
+        print("no accessible app group! (check the app group entitlement)")
+        return -1
+    }
+    guard issueHotdogExtension(for: "/private/var/mobile/Containers/Shared/AppGroup") > 0 else { return -6 }
+    let handle = gestalt_race(group)
+    guard handle >= 0 else {
+        print("MobileGestalt race failed: \(handle)")
+        return -6
+    }
+    print("access via MobileGestalt race")
+    gestaltRaceWon = true
+    return gestaltRaceHandle
 }
 
 private func issueUserspaceExtension(for path: String) -> Int64 {
@@ -173,8 +216,8 @@ func releaseSandboxExtension(_ handle: Int64) {
     if handle == unsandboxedHandle {
         return
     }
-    if handle == hotdogHandle {
-        return // hotd0g grants are process-wide; nothing to release
+    if handle == hotdogHandle || handle == gestaltRaceHandle {
+        return // kept for the whole run; nothing to release
     }
     if handle >= kernelHandleBase {
         kernelAccess?.release(handle)
