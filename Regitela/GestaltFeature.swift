@@ -52,6 +52,7 @@ struct GestaltFeatureView: View {
     @State private var mode: Mode = .unknown
     @State private var status: String?
     @State private var failed = false
+    @State private var busy = false
 
     private var added: Bool {
         get { UserDefaults.standard.bool(forKey: feature.addedDefaultsKey) }
@@ -74,16 +75,21 @@ struct GestaltFeatureView: View {
 
             Section {
                 Button("Enable") { apply(true) }
-                    .disabled(mode != .off)
+                    .disabled(busy || mode != .off)
                 Button("Disable", role: .destructive) { apply(false) }
-                    .disabled(mode != .on || !added)
+                    .disabled(busy || mode != .on || !added)
                 Button("Refresh") { refresh() }
+                    .disabled(busy)
             } footer: {
                 Text(feature.footer)
                     .font(.caption)
             }
 
-            if let status {
+            if busy {
+                Section {
+                    ProgressView()
+                }
+            } else if let status {
                 Section {
                     Text(status)
                         .font(.footnote)
@@ -111,29 +117,55 @@ struct GestaltFeatureView: View {
         print("\(feature.addedDefaultsKey): " + message)
     }
 
+    // On iOS 27.3+ the read runs the containermanagerd race and hotd0g, which block on XPC
+    // round trips, so the work runs off the main thread (as in CallToneView).
     private func refresh() {
-        do {
-            let extra = try readGestaltExtra()
-            mode = feature.keys.allSatisfy { (extra[$0] as? Int) == 1 } ? .on : .off
-            status = nil
-        } catch {
-            mode = .unknown
-            report(String(localized: "Failed to read: \(describeError(error))"), failed: true)
+        guard !busy else { return }
+        busy = true
+        DispatchQueue.global(qos: .userInitiated).async {
+            let result = Result { try readGestaltExtra() }
+            DispatchQueue.main.async {
+                busy = false
+                switch result {
+                case .success(let extra):
+                    mode = feature.keys.allSatisfy { (extra[$0] as? Int) == 1 } ? .on : .off
+                    status = nil
+                case .failure(let error):
+                    mode = .unknown
+                    var message = String(localized: "Failed to read: \(describeError(error))")
+                    // The cache couldn't be read, but iOS itself can still say whether the key took effect
+                    if added && MGGetBoolAnswer(feature.keys[0] as CFString) {
+                        message += "\n" + String(localized: "iOS reports this feature as on, so the change made earlier is in effect.")
+                    }
+                    report(message, failed: true)
+                }
+            }
         }
     }
 
     private func apply(_ enabled: Bool) {
-        do {
-            try modifyGestaltExtra { extra in
-                for key in feature.keys {
-                    extra[key] = enabled ? 1 : nil
+        guard !busy else { return }
+        busy = true
+        let keys = feature.keys
+        DispatchQueue.global(qos: .userInitiated).async {
+            let result = Result {
+                try modifyGestaltExtra { extra in
+                    for key in keys {
+                        extra[key] = enabled ? 1 : nil
+                    }
                 }
             }
-            added = enabled
-            mode = enabled ? .on : .off
-            report(enabled ? String(localized: "Set to ON. Reboot to apply.") : String(localized: "Set to OFF. Reboot to apply."), failed: false)
-        } catch {
-            report(String(localized: "Failed to write: \(error.localizedDescription)"), failed: true)
+            DispatchQueue.main.async {
+                busy = false
+                switch result {
+                case .success:
+                    added = enabled
+                    mode = enabled ? .on : .off
+                    report(enabled ? String(localized: "Set to ON. Reboot to apply.") : String(localized: "Set to OFF. Reboot to apply."), failed: false)
+                case .failure(let error):
+                    report(String(localized: "Failed to write: \(error.localizedDescription)"), failed: true)
+                }
+            }
         }
     }
 }

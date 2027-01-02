@@ -63,10 +63,10 @@ func issueSandboxExtension(for path: String) -> Int64 {
         let hd = issueHotdogExtension(for: path)
         if hd > 0 { return hd }
     }
-    // MobileGestalt cache via the containermanagerd race
+    // MobileGestalt cache via the containermanagerd race. worse_query is patched here, so
+    // falling back to it only hides why the race failed: return the race's own result.
     if path.contains("/systemgroup.com.apple.mobilegestaltcache") && worseQueryPatched {
-        let hd = issueGestaltRaceExtension()
-        if hd > 0 { return hd }
+        return issueGestaltRaceExtension()
     }
     // siriactionsd holds the configurationprofiles group, so plain-path hotd0g reaches it
     if hotdogSystemGroup && path.contains("/systemgroup.com.apple.configurationprofiles") {
@@ -101,21 +101,36 @@ private func issueHotdogExtension(for path: String) -> Int64 {
     return -6
 }
 
+// Negative handles for the MobileGestalt route on iOS 27.3+, so the error says which step failed
+let gestaltHotdogFailed: Int64 = -20
+let gestaltRaceLost: Int64 = -21
+// Two screens (Region and a feature) must not run the race at the same time
+private let gestaltRaceLock = NSLock()
+
 private func issueGestaltRaceExtension() -> Int64 {
+    gestaltRaceLock.lock()
+    defer { gestaltRaceLock.unlock() }
     if gestaltRaceWon { return gestaltRaceHandle }
     guard let group = accessibleGroup else {
         print("no accessible app group! (check the app group entitlement)")
         return -1
     }
-    guard issueHotdogExtension(for: "/private/var/mobile/Containers/Shared/AppGroup") > 0 else { return -6 }
-    let handle = gestalt_race(group)
-    guard handle >= 0 else {
-        print("MobileGestalt race failed: \(handle)")
-        return -6
+    guard issueHotdogExtension(for: "/private/var/mobile/Containers/Shared/AppGroup") > 0 else {
+        return gestaltHotdogFailed
     }
-    print("access via MobileGestalt race")
-    gestaltRaceWon = true
-    return gestaltRaceHandle
+    // The race depends on timing, which shifts with load (right after a restart most of all),
+    // so a lost round is tried again. Only "no token" (-5) is a timing loss; the rest are setup errors.
+    for round in 1...3 {
+        let handle = gestalt_race(group)
+        if handle >= 0 {
+            print("access via MobileGestalt race (round \(round))")
+            gestaltRaceWon = true
+            return gestaltRaceHandle
+        }
+        print("MobileGestalt race failed: \(handle) (round \(round))")
+        if handle != -5 { break }
+    }
+    return gestaltRaceLost
 }
 
 private func issueUserspaceExtension(for path: String) -> Int64 {

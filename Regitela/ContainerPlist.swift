@@ -6,6 +6,10 @@ enum ContainerPlistError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
+        case .noAccess(let handle) where handle == gestaltHotdogFailed:
+            return String(localized: "Couldn't open the App Group folder that the MobileGestalt route needs. See the Log tab.")
+        case .noAccess(let handle) where handle == gestaltRaceLost:
+            return String(localized: "Couldn't reach the MobileGestalt cache this time. This route depends on timing, so tap Refresh to try again.")
         case .noAccess(let handle):
             return "Couldn't get access to the container (handle \(handle))."
         case .notADictionary:

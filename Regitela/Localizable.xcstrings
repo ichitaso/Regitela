@@ -25758,6 +25758,54 @@
           }
         }
       }
+    },
+    "Couldn't open the App Group folder that the MobileGestalt route needs. See the Log tab.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't open the App Group folder that the MobileGestalt route needs. See the Log tab."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MobileGestaltの経路に必要なApp Groupフォルダを開けませんでした。ログタブを確認してください。"
+          }
+        }
+      }
+    },
+    "Couldn't reach the MobileGestalt cache this time. This route depends on timing, so tap Refresh to try again.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't reach the MobileGestalt cache this time. This route depends on timing, so tap Refresh to try again."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今回はMobileGestaltキャッシュに届きませんでした。この経路はタイミング次第なので、「再読み込み」をタップしてもう一度試してください。"
+          }
+        }
+      }
+    },
+    "iOS reports this feature as on, so the change made earlier is in effect.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS reports this feature as on, so the change made earlier is in effect."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS上ではこの機能はオンになっているので、以前の変更は反映されています。"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

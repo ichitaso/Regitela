@@ -66,6 +66,7 @@ typedef struct {
     const char *group;
     atomic_int started;
     double start;
+    double duration;
     char path[PATH_MAX];
     char *token;
 } Query;
@@ -87,6 +88,7 @@ static void run_query(Query *q) {
         q->token = api.copy_token(object);
         return false;
     });
+    q->duration = now_us() - q->start;
     api.free(query);
 }
 
@@ -113,6 +115,38 @@ static NSString *current_container(NSString *group) {
     return caches.stringByDeletingLastPathComponent.stringByDeletingLastPathComponent;
 }
 
+// After a miss the daemon can lose the group; containerURL looks it up or creates it again
+static NSString *find_container(NSString *group) {
+    for (int i = 0; i < 10; i++) {
+        NSString *container = current_container(group);
+        if ([container hasPrefix:kAppGroupParent]) return container;
+        NSURL *url = [NSFileManager.defaultManager containerURLForSecurityApplicationGroupIdentifier:group];
+        RLOG("race: lookup %d -> %s", i, url.path.UTF8String ?: "nil");
+        usleep(50000);
+    }
+    return nil;
+}
+
+// Median query time in microseconds, so the first swaps are late on slow devices too
+static double query_time(NSString *group) {
+    double times[9];
+    for (int i = 0; i < 9; i++) {
+        Query q = { .group = group.UTF8String };
+        pthread_t thread;
+        if (pthread_create(&thread, NULL, query_thread, &q) != 0) return 400;
+        pthread_join(thread, NULL);
+        free(q.token);
+        int j = i;
+        for (; j > 0 && times[j - 1] > q.duration; j--) times[j] = times[j - 1];
+        times[j] = q.duration;
+    }
+    return MIN(MAX(times[4], 200), 3000);
+}
+
+static NSString *backup_path(NSString *container) {
+    return [kAppGroupParent stringByAppendingPathComponent:[@".regitela_" stringByAppendingString:container.lastPathComponent]];
+}
+
 static bool is_dir(NSString *path) {
     struct stat st;
     return lstat(path.fileSystemRepresentation, &st) == 0 && S_ISDIR(st.st_mode);
@@ -120,13 +154,13 @@ static bool is_dir(NSString *path) {
 
 int64_t gestalt_race(NSString *group) {
     if (!load_api()) return -2;
-    NSString *container = current_container(group);
-    if (![container hasPrefix:kAppGroupParent]) {
+    NSString *container = find_container(group);
+    if (!container) {
         RLOG("race: no container for %s", group.UTF8String);
         return -1;
     }
     NSString *link = [kAppGroupParent stringByAppendingPathComponent:@".regitela_link"];
-    NSString *backup = [kAppGroupParent stringByAppendingPathComponent:@".regitela_backup"];
+    NSString *backup = backup_path(container);
     NSString *target = kGestaltCaches.stringByDeletingLastPathComponent.stringByDeletingLastPathComponent;
 
     // A crash mid-swap leaves the real container under the backup name
@@ -135,7 +169,8 @@ int64_t gestalt_race(NSString *group) {
         rename(backup.fileSystemRepresentation, container.fileSystemRepresentation);
     }
 
-    RLOG("race: start container=%s", container.UTF8String);
+    double latest = query_time(group);
+    RLOG("race: start container=%s query=%.0fus", container.UTF8String, latest);
     int misses = 0;
     for (int attempt = 0; attempt < 600; attempt++) {
         if (!is_dir(container)) {
@@ -146,7 +181,7 @@ int64_t gestalt_race(NSString *group) {
         if (symlink(target.fileSystemRepresentation, link.fileSystemRepresentation) != 0) return -4;
 
         // Late to early: a late swap does nothing, an early one makes the daemon miss
-        int delay = 400 - (attempt % 200) * 2 - (int)arc4random_uniform(2);
+        int delay = (int)(latest * (1 - 0.75 * (attempt % 200) / 200)) - (int)arc4random_uniform(2);
         Query q = { .group = group.UTF8String };
         pthread_t thread;
         if (pthread_create(&thread, NULL, query_thread, &q) != 0) return -3;
@@ -182,10 +217,12 @@ int64_t gestalt_race(NSString *group) {
         NSString *seen = @(q.path);
         if (seen.length == 0 || ![seen hasPrefix:[container stringByAppendingString:@"/"]]) {
             if (++misses > 120) { RLOG("race: too many misses"); break; }
-            NSString *now = current_container(group);
-            if (![now hasPrefix:kAppGroupParent]) { RLOG("race: container lost -> %s", now.UTF8String ?: "nil"); return -5; }
+            RLOG("race: miss %d at attempt %d delay=%d took=%.0fus", misses, attempt, delay, q.duration);
+            NSString *now = find_container(group);
+            if (!now) { RLOG("race: container lost"); return -5; }
             if (![now isEqualToString:container]) RLOG("race: container flipped %s -> %s", container.lastPathComponent.UTF8String, now.lastPathComponent.UTF8String);
             container = now;
+            backup = backup_path(container);
         }
     }
     RLOG("race: no token (misses=%d)", misses);
