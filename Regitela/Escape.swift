@@ -183,8 +183,26 @@ let appDisplayNames: [String: String] = copyBundleDisplayNames()
 func containerIdentifier(atPath path: String) -> String? {
     var buffer = [CChar](repeating: 0, count: 512)
     let length = getxattr(path, "com.apple.containermanager.identifier", &buffer, 511, 0, 0)
-    guard length > 0 else { return nil }
-    return String(cString: buffer)
+    if length > 0 { return String(cString: buffer) }
+    return guessedContainerIdentifier(atPath: path)
+}
+
+// hotd0g can list a container but not read its xattr or metadata plist, so guess from names apps leave behind
+private func guessedContainerIdentifier(atPath path: String) -> String? {
+    let fm = FileManager.default
+    func names(_ sub: String) -> [String] { (try? fm.contentsOfDirectory(atPath: path + "/" + sub)) ?? [] }
+
+    for name in names("Library/SplashBoard/Snapshots") {
+        var id = name
+        if id.hasPrefix("sceneID:") { id.removeFirst("sceneID:".count) }
+        if let r = id.range(of: "-default") { id = String(id[..<r.lowerBound]) }
+        if let r = id.range(of: " - ") { id = String(id[..<r.lowerBound]) }
+        if id.contains(".") { return id }
+    }
+    let prefs = names("Library/Preferences").filter { $0.hasSuffix(".plist") }.map { String($0.dropLast(6)) }
+    let caches = Set(names("Library/Caches"))
+    if let id = prefs.first(where: caches.contains) { return id }
+    return prefs.count == 1 ? prefs[0] : nil
 }
 
 private var displayNameCache: [String: String?] = [:]

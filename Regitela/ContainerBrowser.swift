@@ -146,7 +146,7 @@ func findContainers(in parent: String) -> [FoundContainer] {
         found.append(FoundContainer(path: path, identifier: containerIdentifier(atPath: path)))
         releaseSandboxExtension(handle)
     }
-    print("containers: \(found.count) accessible of \(paths.count) found")
+    print("containers: \(found.count) accessible of \(paths.count) found, \(found.filter { $0.identifier != nil }.count) identified")
     return found
 }
 

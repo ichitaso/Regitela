@@ -32,6 +32,8 @@ static struct {
     char *(*copy_token)(void *);
     const char *(*get_path)(void *);
     int64_t (*consume)(const char *);
+    void *(*last_error)(void *);
+    char *(*copy_error)(void *);
 } api;
 
 static bool load_api(void) {
@@ -50,6 +52,8 @@ static bool load_api(void) {
         api.copy_token = dlsym(lib, "container_copy_sandbox_token");
         api.get_path = dlsym(lib, "container_object_get_path");
         api.consume = dlsym(RTLD_DEFAULT, "sandbox_extension_consume");
+        api.last_error = dlsym(lib, "container_query_get_last_error");
+        api.copy_error = dlsym(lib, "container_error_copy_unlocalized_description");
         loaded = api.create && api.free && api.set_class && api.set_groups && api.set_flags
             && api.set_part && api.iterate && api.copy_token && api.get_path && api.consume;
     });
@@ -69,6 +73,7 @@ typedef struct {
     double duration;
     char path[PATH_MAX];
     char *token;
+    char error[256];
 } Query;
 
 static void run_query(Query *q) {
@@ -89,6 +94,11 @@ static void run_query(Query *q) {
         return false;
     });
     q->duration = now_us() - q->start;
+    if (!q->path[0] && api.last_error && api.copy_error) {
+        void *error = api.last_error(query);
+        char *text = error ? api.copy_error(error) : NULL;
+        if (text) { strlcpy(q->error, text, sizeof(q->error)); free(text); }
+    }
     api.free(query);
 }
 
@@ -111,7 +121,10 @@ static NSString *current_container(NSString *group) {
     run_query(&q);
     free(q.token);
     NSString *caches = @(q.path);
-    if (![caches hasSuffix:@"/Library/Caches"]) return nil;
+    if (![caches hasSuffix:@"/Library/Caches"]) {
+        RLOG("race: query path=%s error=%s", q.path[0] ? q.path : "-", q.error[0] ? q.error : "-");
+        return nil;
+    }
     return caches.stringByDeletingLastPathComponent.stringByDeletingLastPathComponent;
 }
 
